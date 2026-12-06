@@ -57,7 +57,7 @@ Covers: AC-7 (S/T examples, predict-before-fit edge) · Files: src/cde/cate/{bas
 Goal: X-learner; DR-learner with K-fold cross-fitting, exposed fold assignment, empty-arm fold error.
 Covers: AC-7 (heterogeneity example, leak test, empty-fold edge) · Files: src/cde/cate/{xlearner,drlearner,crossfit}.py, tests/cate/test_x_dr_learners.py · Depends: T-011 · Check: `pytest tests/cate` · Risk: amber (R3: read every line)
 
-## T-013 IPS + SNIPS with bootstrap CI and clipping [todo]
+## T-013 IPS + SNIPS with bootstrap CI and clipping [review]
 Goal: IPS/SNIPS estimates, 95% bootstrap CI, ESS, propensity validation and clipping, "no support" handling.
 Covers: AC-8 (IPS/SNIPS examples, out-of-range and no-support edges) · Files: src/cde/ope/{ips,bootstrap}.py, tests/ope/test_ips.py · Depends: T-001 · Check: `pytest tests/ope` · Risk: amber
 
