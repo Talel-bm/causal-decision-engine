@@ -1,0 +1,234 @@
+"""Run one experiment config end to end (SPEC F2, AC-10).
+
+For each seed and mode: load → balance check → split into pool P and randomized hold-out H →
+for each gamma: confounded logs L(gamma) from P → fit learners on L → policies (top-b by score)
+→ OPE estimates on L vs ground truth on H → one metrics row per
+(mode, gamma, policy, budget, estimator, seed), plus Qini curves on H.
+
+A policy "treat the top b fraction by score" is applied separately on L (for OPE) and on H
+(for truth). This is valid because L keeps the pool's covariate distribution (T-007).
+"""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import polars as pl
+
+from cde.cate.base import CateLearner, make_classifier, proba
+from cde.cate.drlearner import DRLearner
+from cde.cate.meta import SLearner, TLearner
+from cde.cate.xlearner import XLearner
+from cde.config import ExperimentConfig
+from cde.data.criteo import load_criteo
+from cde.data.hillstrom import load_hillstrom
+from cde.data.schema import feature_columns
+from cde.data.synthetic import make_synthetic
+from cde.design.balance import check_balance
+from cde.design.split import split_fraction, split_pool
+from cde.eval.qini import auuc, qini_curve
+from cde.eval.truth import exact_value, ht_value
+from cde.ope.dr import crossfit_outcomes, dr
+from cde.ope.ips import OpeEstimate, ips, snips
+from cde.policy.budget import random_policy, top_k_policy
+from cde.sim.logging_policy import simulate_logging
+from cde.sim.semisynthetic import make_semisynthetic
+
+# Randomization probability by design (T-002): Hillstrom arms are equal-sized; Criteo is 85/15.
+P_RCT = {"hillstrom": 0.5, "criteo": 0.85, "synthetic": 0.5}
+QINI_POINTS = 101
+
+Log = Callable[[str], None]
+
+
+@dataclass(frozen=True)
+class RunResult:
+    metrics: pl.DataFrame
+    qini: pl.DataFrame
+    failed: bool
+
+
+def load_dataset(cfg: ExperimentConfig, data_root: Path) -> pl.DataFrame:
+    d = cfg.dataset
+    if d.name == "hillstrom":
+        path = d.path or data_root / "raw" / "hillstrom" / "hillstrom.csv"
+        return load_hillstrom(path, d.treatment, d.outcome)
+    if d.name == "criteo":
+        return load_criteo(d.path or data_root / "processed" / "criteo.parquet", d.outcome)
+    return make_synthetic(d.n_rows, seed=0).drop("mu0", "tau")
+
+
+def make_learner(name: str, cfg: ExperimentConfig, seed: int) -> CateLearner:
+    if name == "dr":
+        return DRLearner(seed=seed, folds=cfg.crossfit_folds)
+    learners: dict[str, type[CateLearner]] = {"s": SLearner, "t": TLearner, "x": XLearner}
+    return learners[name](seed=seed)
+
+
+def _estimate(
+    name: str, logged: dict[str, np.ndarray], pi: np.ndarray, cfg: ExperimentConfig, seed: int
+) -> OpeEstimate:
+    t, y, e = logged["t"], logged["y"], logged["e"]
+    kw: dict[str, Any] = {"clip": cfg.ope.clip, "n_boot": cfg.ope.bootstrap, "seed": seed}
+    if name == "ips":
+        return ips(t, y, e, pi, **kw)
+    if name == "snips":
+        return snips(t, y, e, pi, **kw)
+    return dr(t, y, e, pi, logged["mu0"], logged["mu1"], **kw)
+
+
+def run_experiment(cfg: ExperimentConfig, data_root: Path, log: Log = print) -> RunResult:
+    base = load_dataset(cfg, data_root)
+    balance = check_balance(base)
+    worst = f"max |SMD| {balance.max_abs_smd:.4f} on {balance.worst_feature}"
+    log(f"balance: {balance.status} ({worst})")
+    if balance.status != "balanced":
+        log("WARNING: randomization check failed; hold-out truth may be biased")
+    rows: list[dict[str, Any]] = []
+    qini_rows: list[dict[str, Any]] = []
+    failed = False
+    p_rct = P_RCT[cfg.dataset.name]
+    for seed in cfg.seeds:
+        for mode in cfg.modes:
+            data = base
+            if mode == "semisynthetic":
+                assert cfg.semisynthetic is not None  # guaranteed by config validation
+                s = cfg.semisynthetic
+                data = make_semisynthetic(
+                    base, s.target_ate, s.tau_feature, seed, base_rate=s.base_rate
+                )
+            if cfg.split.pool_size is not None:
+                pool, hold = split_pool(data, cfg.split.pool_size, seed)
+            else:
+                assert cfg.split.holdout_frac is not None
+                pool, hold = split_fraction(data, cfg.split.holdout_frac, seed)
+            for gamma in cfg.simulator.gammas:
+                ctx = {"dataset": cfg.dataset.name, "mode": mode, "gamma": gamma, "seed": seed}
+                sizes = f"pool {pool.height}, hold-out {hold.height}"
+                log(f"seed={seed} mode={mode} gamma={gamma}: {sizes}")
+                failed |= _run_gamma(cfg, pool, hold, p_rct, ctx, rows, qini_rows, log)
+    return RunResult(pl.DataFrame(rows), pl.DataFrame(qini_rows), failed)
+
+
+def _run_gamma(
+    cfg: ExperimentConfig,
+    pool: pl.DataFrame,
+    hold: pl.DataFrame,
+    p_rct: float,
+    ctx: dict[str, Any],
+    rows: list[dict[str, Any]],
+    qini_rows: list[dict[str, Any]],
+    log: Log,
+) -> bool:
+    seed, sim = ctx["seed"], cfg.simulator
+    logged_df = simulate_logging(
+        pool,
+        p_rct,
+        ctx["gamma"],
+        sim.engagement,
+        seed,
+        eps=sim.eps,
+        log1p=sim.log1p,
+        min_rows=sim.min_rows,
+    ).data
+    features = feature_columns(pool)
+    x_l = logged_df.select(features).to_numpy()
+    x_h = hold.select(features).to_numpy()
+    logged = {c: logged_df[c].to_numpy() for c in ("t", "y", "e", "row_id")}
+    logged["mu0"], logged["mu1"] = crossfit_outcomes(
+        x_l, logged["t"], logged["y"], cfg.crossfit_folds, seed
+    )
+    t_h, y_h, id_h = hold["t"].to_numpy(), hold["y"].to_numpy(), hold["row_id"].to_numpy()
+    semi = "tau" in hold.columns
+    e = logged["e"]
+    overlap = {
+        "n_logged": len(e),
+        "e_min": float(e.min()),
+        "e_max": float(e.max()),
+        "share_clipped": float(np.mean((e <= sim.eps) | (e >= 1 - sim.eps)))
+        if ctx["gamma"] > 0
+        else 0.0,
+    }
+
+    # Scores per policy, on the logs (for OPE) and on the hold-out (for truth).
+    scores: dict[str, tuple[str, np.ndarray, np.ndarray] | Exception] = {}
+    for name in cfg.learners:
+        try:
+            learner = make_learner(name, cfg, seed).fit(x_l, logged["t"], logged["y"])
+            scores[name] = ("learner", learner.predict(x_l), learner.predict(x_h))
+        except Exception as exc:  # a failing learner must not stop the others (AC-10)
+            log(f"FAILED learner {name} at {ctx}: {exc!r}")
+            scores[name] = exc
+    treated = logged["t"] == 1
+    converters = make_classifier(seed).fit(x_l[treated], logged["y"][treated])
+    scores["likely_converters"] = ("baseline", proba(converters, x_l), proba(converters, x_h))
+    if semi:
+        tau_l = logged_df["tau"].to_numpy()
+        scores["oracle"] = ("baseline", tau_l, hold["tau"].to_numpy())
+
+    failed = False
+    for policy_name, entry in [*scores.items(), ("random", None)]:
+        if isinstance(entry, Exception):
+            failed = True
+            for budget in cfg.budgets:
+                for failed_est in cfg.estimators:
+                    rows.append(
+                        ctx
+                        | {
+                            "policy": policy_name,
+                            "policy_kind": "learner",
+                            "budget": budget,
+                            "estimator": failed_est,
+                            "status": "failed",
+                            "error": repr(entry),
+                        }
+                    )
+            continue
+        kind = "baseline" if entry is None else entry[0]
+        for budget in cfg.budgets:
+            if entry is None:
+                pi_l = random_policy(logged["row_id"], budget, seed)
+                pi_h = random_policy(id_h, budget, seed)
+            else:
+                pi_l = top_k_policy(entry[1], logged["row_id"], budget)
+                pi_h = top_k_policy(entry[2], id_h, budget)
+            if semi:
+                v = exact_value(hold["mu0"].to_numpy(), hold["tau"].to_numpy(), pi_h)
+                truth = (v, v, v)
+            else:
+                h = ht_value(t_h, y_h, pi_h, p_rct)
+                truth = (h.value, h.low, h.high)
+            for est_name in cfg.estimators:
+                est = _estimate(est_name, logged, pi_l, cfg, seed)
+                rows.append(
+                    ctx
+                    | overlap
+                    | {
+                        "policy": policy_name,
+                        "policy_kind": kind,
+                        "budget": budget,
+                        "estimator": est_name,
+                        "status": "ok",
+                        "error": None,
+                        "truth": truth[0],
+                        "truth_low": truth[1],
+                        "truth_high": truth[2],
+                        "estimate": est.value,
+                        "est_low": est.low,
+                        "est_high": est.high,
+                        "error_abs": abs(est.value - truth[0]),
+                        "ess": est.ess,
+                    }
+                )
+        if entry is not None:
+            frac, q = qini_curve(entry[2], t_h, y_h, id_h)
+            idx = np.linspace(0, len(frac) - 1, QINI_POINTS).round().astype(int)
+            area = auuc(entry[2], t_h, y_h, id_h)
+            for f, value in zip(frac[idx], q[idx], strict=True):
+                qini_rows.append(
+                    ctx
+                    | {"policy": policy_name, "frac": float(f), "qini": float(value), "auuc": area}
+                )
+    return failed

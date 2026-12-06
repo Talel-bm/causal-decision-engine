@@ -69,7 +69,7 @@ Covers: AC-8 (DR example, CI coverage example) · Files: src/cde/ope/dr.py, test
 Goal: Qini curve and AUUC on the randomized hold-out (own code or sklift, per D-8).
 Covers: AC-10 (Qini example) · Files: src/cde/eval/qini.py, tests/eval/test_qini.py · Depends: T-005, D-8 · Check: `pytest tests/eval/test_qini.py` · Risk: amber
 
-## T-016 Experiment runner + metrics table [todo]
+## T-016 Experiment runner + metrics table [review]
 Goal: run the config grid (dataset × mode × γ × learner × budget × estimator) and write one metrics row per cell, failed-learner rows, exit 1 on failure.
 Covers: AC-10 (row count example, failed-learner edge) · Files: src/cde/run/{runner,metrics}.py, tests/run/test_runner.py · Depends: T-006, T-007, T-009..T-015 · Check: `pytest tests/run` · Risk: amber
 
