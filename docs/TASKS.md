@@ -17,7 +17,7 @@ Covers: infra · Files: pyproject.toml, uv.lock, .python-version, src/cde/{__ini
 Goal: download Hillstrom and Criteo v2.1 by hand; measure row counts, arm shares and outcome rates per arm; record SHA-256, sizes and licence terms; time a 1M-row sample. Ends in: answers to SPEC Open question 1 and inputs for D-5/D-7. No product code.
 Covers: SPEC Open questions 1 and 4, D-5, D-7 · Files: docs/plans/T-002-datasets-findings.md · Depends: - · Check: findings doc with a measured number for each item · Risk: green
 
-## T-003 Standard schema + Hillstrom loader [todo]
+## T-003 Standard schema + Hillstrom loader [review]
 Goal: load a local Hillstrom file into the standard schema (`X_*`, `t`, `y`, `row_id`), select arms/outcome, clear error if the file is missing.
 Covers: AC-1 (loading, missing-file edge) · Files: src/cde/data/{schema,hillstrom}.py, tests/fixtures/hillstrom_tiny.csv, tests/data/test_hillstrom.py · Depends: T-001, T-002, D-2 + dataframe dep approval · Check: `pytest tests/data` · Risk: green
 

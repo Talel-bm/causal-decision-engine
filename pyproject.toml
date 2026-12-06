@@ -3,7 +3,10 @@ name = "causal-decision-engine"
 version = "0.1.0"
 description = "Uplift models and off-policy evaluation, validated against randomized ground truth."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+]
 
 [project.scripts]
 cde = "cde.cli:main"
@@ -28,7 +31,8 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers -m 'not data'"
+markers = ["data: needs the real dataset files in data/raw (run with `uv run pytest -m data`)"]
 
 [dependency-groups]
 dev = [
