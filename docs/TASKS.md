@@ -21,7 +21,7 @@ Covers: SPEC Open questions 1 and 4, D-5, D-7 · Files: docs/plans/T-002-dataset
 Goal: load a local Hillstrom file into the standard schema (`X_*`, `t`, `y`, `row_id`), select arms/outcome, clear error if the file is missing.
 Covers: AC-1 (loading, missing-file edge) · Files: src/cde/data/{schema,hillstrom}.py, tests/fixtures/hillstrom_tiny.csv, tests/data/test_hillstrom.py · Depends: T-001, T-002, D-2 + dataframe dep approval · Check: `pytest tests/data` · Risk: green
 
-## T-004 Fetch with checksum + Criteo deterministic sample [todo]
+## T-004 Fetch with checksum + Criteo Parquet [review]
 Goal: `cde data fetch` (cache, SHA-256 verify, delete on mismatch) and `cde data sample criteo --n --seed` (deterministic).
 Covers: AC-1 (checksum edge, Criteo sample example) · Files: src/cde/data/{fetch,criteo}.py, src/cde/cli.py, tests/data/test_fetch.py, tests/data/test_criteo.py · Depends: T-003, D-7 · Check: `pytest tests/data` (network mocked; real download marked `@data`) · Risk: green
 

@@ -4,8 +4,12 @@ version = "0.1.0"
 description = "Uplift models and off-policy evaluation, validated against randomized ground truth."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "polars>=2.2.0",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
 ]
 
 [project.scripts]

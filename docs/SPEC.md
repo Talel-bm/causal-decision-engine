@@ -76,7 +76,8 @@ writes a deterministic sample.
   with a clear message.
   - Example (draft): Hillstrom with `treatment: womens`, `outcome: conversion` → ~42.7k rows
     (Womens + No email arms only), `t` share ≈ 0.50, no NaN in `t`/`y`.
-  - Example (draft): Criteo sample `n=1_000_000, seed=0` run twice → identical `row_id` sets.
+  - Example: `cde data fetch criteo` → verified download, converted once to `data/processed/criteo.parquet` (13,979,592 rows).
+    (The deterministic 1M sample moved to AC-3's pool split after D-003.)
   - Edge (draft): dataset file missing → exit code 2, message names `cde data fetch hillstrom`, no traceback.
   - Edge (draft): downloaded file checksum mismatch → file deleted from cache, exit code 2, "checksum mismatch".
   - Rule (from T-002): Criteo's `exposure` is post-treatment and is never a feature. Criteo `t` is assignment
@@ -226,7 +227,7 @@ writes a deterministic sample.
 <!-- Claude does not choose. You decide and record each one in DECISIONS.md. -->
 Decided 2026-12-06: D-1 → DECISIONS D-001 (uv); D-2 → D-002 (polars + numpy); D-5 and D-7 → D-003 (Criteo from
 Criteo's HF account, truth on all remaining rows; D-7 option A no longer exists, the official link returns 404).
-Open question 1 → D-004 (Womens + conversion, Hillstrom = sanity check). Still open: D-3, D-4, D-6, D-8.
+Open question 1 → D-004 (Womens + conversion, Hillstrom = sanity check). D-3 → D-006, D-4 → D-007, D-6 and D-8 → D-008. Dependencies → D-005. All v1 decisions are made.
 
 **D-1 Environment and package manager.** Cost to reverse: low (half a day).
 - A: uv + `pyproject.toml` + `uv.lock`. Fast, lockfile, used in your notes. Drawback: a newer tool, and the CI step needs `astral-sh/setup-uv`.

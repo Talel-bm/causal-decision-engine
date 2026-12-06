@@ -43,3 +43,25 @@
 - Options: switch to visit; keep conversion as a sanity check; Mens + conversion.
 - Decision: Womens E-Mail vs No E-Mail, outcome conversion; Hillstrom is a noisy sanity check, real-mode conclusions come from Criteo + semi-synthetic.
 - Consequences: <you write>
+
+## D-005 Remaining v1 runtime dependencies
+- Date: 2026-12-06 · Status: accepted
+- Context: CATE base models, cross-fitting, figures, YAML configs. Stats at decision time: lightgbm 6.1M/wk (2017), scikit-learn 58M/wk (2011), matplotlib 50M/wk (2006), pyyaml 347M/wk (2011).
+- Options: these four; + pydantic; or TOML (stdlib) instead of pyyaml.
+- Decision: lightgbm, scikit-learn, matplotlib, pyyaml. Config validation is hand-written (no pydantic).
+- Consequences: <you write>
+
+## D-006 Simulator propensity (SPEC D-3, RED ZONE R1)
+- Date: 2026-12-06 · Status: accepted (mechanism); parameters proposed by Claude, see docs/plans/T-007-simulator.md
+- Decision: option A, an engagement score: e(x) = clip(σ(a + γ·z(x)), ε, 1−ε) with z = standardized engagement score; RCT rejection sampling.
+- Consequences: <you write>
+
+## D-007 Semi-synthetic outcomes (SPEC D-4, RED ZONE R2)
+- Date: 2026-12-06 · Status: accepted (mechanism); parameters proposed by Claude, see docs/plans/T-008-semisynthetic.md
+- Decision: option A, μ0 = logistic model fit on real control rows; τ(x) = a simple step function of 1–2 features scaled to a target ATE.
+- Consequences: <you write>
+
+## D-008 Value, budget, Qini (SPEC D-6, D-8)
+- Date: 2026-12-06 · Status: accepted
+- Decision: budget = fraction of the population; value = incremental conversions per 1,000 customers vs treat-nobody; Qini/AUUC implemented in this repo (no sklift).
+- Consequences: <you write>
