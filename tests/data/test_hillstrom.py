@@ -9,7 +9,8 @@ from cde.data.schema import DatasetNotFoundError, SchemaError, validate_standard
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "hillstrom_tiny.csv"
 REAL_FILE = Path(__file__).parents[2] / "data" / "raw" / "hillstrom" / "hillstrom.csv"
 
-# Fixture lines (0-based, header excluded): Womens = 0,2,4,9 · No E-Mail = 1,5,8,10 · Mens = 3,6,7,11
+# Fixture lines (0-based, header excluded):
+# Womens = 0,2,4,9 · No E-Mail = 1,5,8,10 · Mens = 3,6,7,11
 WOMENS_ROWS = [0, 2, 4, 9]
 CONTROL_ROWS = [1, 5, 8, 10]
 MENS_ROWS = [3, 6, 7, 11]
@@ -84,7 +85,8 @@ def test_missing_file_names_fetch_command(tmp_path: Path) -> None:
 
 
 def test_unknown_category_level_is_rejected(tmp_path: Path) -> None:
-    text = FIXTURE.read_text(encoding="utf-8").replace(",Phone,Womens E-Mail", ",Fax,Womens E-Mail", 1)
+    text = FIXTURE.read_text(encoding="utf-8")
+    text = text.replace(",Phone,Womens E-Mail", ",Fax,Womens E-Mail", 1)
     bad = tmp_path / "bad.csv"
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SchemaError, match="unknown channel level 'Fax'"):
