@@ -25,7 +25,7 @@ Covers: AC-1 (loading, missing-file edge) · Files: src/cde/data/{schema,hillstr
 Goal: `cde data fetch` (cache, SHA-256 verify, delete on mismatch) and `cde data sample criteo --n --seed` (deterministic).
 Covers: AC-1 (checksum edge, Criteo sample example) · Files: src/cde/data/{fetch,criteo}.py, src/cde/cli.py, tests/data/test_fetch.py, tests/data/test_criteo.py · Depends: T-003, D-7 · Check: `pytest tests/data` (network mocked; real download marked `@data`) · Risk: green
 
-## T-005 Balance check + hold-out split [todo]
+## T-005 Balance check + hold-out split [review]
 Goal: SMD balance table with a `balanced`/`IMBALANCED` status; stratified, seeded, disjoint split.
 Covers: AC-2, AC-3 · Files: src/cde/design/{balance,split}.py, tests/design/test_balance.py, tests/design/test_split.py · Depends: T-003 · Check: `pytest tests/design` · Risk: green
 
