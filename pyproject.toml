@@ -33,9 +33,9 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 files = ["src", "tests"]
 strict = true
 
-# No stubs installed (types-pyyaml was not approved as a dependency; see D-005).
+# No type information: yaml (types-pyyaml not approved, D-005); scikit-learn ships no py.typed.
 [[tool.mypy.overrides]]
-module = ["yaml"]
+module = ["yaml", "sklearn", "sklearn.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

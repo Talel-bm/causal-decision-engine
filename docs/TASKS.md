@@ -37,7 +37,7 @@ Covers: AC-3 edge, AC-9 edge, AC-11 edge (unknown key) · Files: src/cde/config.
 Goal: rejection-sample L(γ) from pool P with known e(x), clipping report, min_rows abort. YOU design the formula (D-3); Claude writes the property tests first, then implements your design.
 Covers: AC-4 · Files: src/cde/sim/logging_policy.py, tests/sim/test_logging_policy.py · Depends: T-005, D-3 · Check: `pytest tests/sim` (property tests over 20 seeds) · Risk: red (R1)
 
-## T-008 Semi-synthetic outcome generator [todo]
+## T-008 Semi-synthetic outcome generator [review]
 Goal: real X, known τ(x) and baseline, seeded draws, validation of P(y) bounds. YOU design τ (D-4).
 Covers: AC-5 · Files: src/cde/sim/semisynthetic.py, tests/sim/test_semisynthetic.py · Depends: T-003, D-4 · Check: `pytest tests/sim` · Risk: red (R2)
 
