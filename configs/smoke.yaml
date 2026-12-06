@@ -1,0 +1,23 @@
+# Smoke run: synthetic randomized data, runs in CI in well under 60 s (SPEC AC-11, AC-12).
+name: smoke
+seeds: [0]
+dataset:
+  name: synthetic
+  n_rows: 4000
+split:
+  holdout_frac: 0.3
+modes: [real, semisynthetic]
+simulator:
+  gammas: [0.0, 2.0]
+  eps: 0.05
+  engagement: {X_0: 1.0, X_1: -1.0}
+semisynthetic:
+  target_ate: 0.05
+  tau_feature: X_0
+learners: [s, t, x, dr]
+budgets: [0.1, 0.3, 0.5]
+estimators: [ips, snips, dr]
+ope:
+  clip: 0.01
+  bootstrap: 50
+crossfit_folds: 3

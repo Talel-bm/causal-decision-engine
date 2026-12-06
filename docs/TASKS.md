@@ -29,7 +29,7 @@ Covers: AC-1 (checksum edge, Criteo sample example) · Files: src/cde/data/{fetc
 Goal: SMD balance table with a `balanced`/`IMBALANCED` status; stratified, seeded, disjoint split.
 Covers: AC-2, AC-3 · Files: src/cde/design/{balance,split}.py, tests/design/test_balance.py, tests/design/test_split.py · Depends: T-003 · Check: `pytest tests/design` · Risk: green
 
-## T-006 Config schema + validation [todo]
+## T-006 Config schema + validation [review]
 Goal: typed experiment config, validated before any work (unknown key + suggestion, bounds on holdout_frac/budget/γ).
 Covers: AC-3 edge, AC-9 edge, AC-11 edge (unknown key) · Files: src/cde/config.py, configs/smoke.yaml, tests/test_config.py · Depends: T-001, config lib approval (PyYAML/pydantic, or stdlib TOML: needs a spec change) · Check: `pytest tests/test_config.py` · Risk: green
 

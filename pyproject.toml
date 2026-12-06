@@ -33,6 +33,11 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 files = ["src", "tests"]
 strict = true
 
+# No stubs installed (types-pyyaml was not approved as a dependency; see D-005).
+[[tool.mypy.overrides]]
+module = ["yaml"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers -m 'not data'"
