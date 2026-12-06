@@ -49,7 +49,7 @@ Covers: AC-6 · Files: src/cde/eval/truth.py, tests/eval/test_truth.py · Depend
 Goal: top-⌊b·n⌋ by score with row_id tie-break; random, likely-converter and oracle baselines.
 Covers: AC-9 · Files: src/cde/policy/budget.py, tests/policy/test_budget.py · Depends: T-001 · Check: `pytest tests/policy` · Risk: green
 
-## T-011 CATE interface + S- and T-learners [todo]
+## T-011 CATE interface + S- and T-learners [review]
 Goal: shared `fit/predict` interface, NotFittedError; S and T learners on LightGBM.
 Covers: AC-7 (S/T examples, predict-before-fit edge) · Files: src/cde/cate/{base,meta}.py, tests/cate/test_st_learners.py · Depends: T-008, LightGBM + scikit-learn approval · Check: `pytest tests/cate` · Risk: amber
 
