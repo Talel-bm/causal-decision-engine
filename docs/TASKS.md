@@ -33,7 +33,7 @@ Covers: AC-2, AC-3 · Files: src/cde/design/{balance,split}.py, tests/design/tes
 Goal: typed experiment config, validated before any work (unknown key + suggestion, bounds on holdout_frac/budget/γ).
 Covers: AC-3 edge, AC-9 edge, AC-11 edge (unknown key) · Files: src/cde/config.py, configs/smoke.yaml, tests/test_config.py · Depends: T-001, config lib approval (PyYAML/pydantic, or stdlib TOML: needs a spec change) · Check: `pytest tests/test_config.py` · Risk: green
 
-## T-007 Confounded logging simulator [todo]
+## T-007 Confounded logging simulator [review]
 Goal: rejection-sample L(γ) from pool P with known e(x), clipping report, min_rows abort. YOU design the formula (D-3); Claude writes the property tests first, then implements your design.
 Covers: AC-4 · Files: src/cde/sim/logging_policy.py, tests/sim/test_logging_policy.py · Depends: T-005, D-3 · Check: `pytest tests/sim` (property tests over 20 seeds) · Risk: red (R1)
 
