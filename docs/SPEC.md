@@ -125,7 +125,9 @@ writes a deterministic sample.
   - Verified by: unit.
 
 - **AC-6 Ground-truth policy value.** For a policy π (0/1 per row, or a top-k rule), truth is:
-  - real mode: V̂(π) on H with known p_rct (Horvitz–Thompson), plus a 95% bootstrap CI;
+  - real mode: V̂(π) on H with known p_rct (Horvitz–Thompson), plus a 95% CI. **Spec change (T-009):** normal
+    approximation instead of bootstrap. V̂ is a mean of independent terms, and bootstrapping the 13M-row Criteo hold-out
+    for ~500 policies is not feasible on 2 cores. Coverage is tested (92–98% over 300 seeds);
   - semi-synthetic mode: exact V(π) = mean of E[y | x, π(x)] from the known model, with no CI.
   - Example (draft): fixture where H has 4 rows, p_rct = 0.5, (t,y) = (1,1),(1,0),(0,1),(0,0), π = treat
     all → V̂ = (1/4)·(1/0.5 + 0) = 0.5.

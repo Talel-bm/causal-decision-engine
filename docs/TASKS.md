@@ -41,7 +41,7 @@ Covers: AC-4 · Files: src/cde/sim/logging_policy.py, tests/sim/test_logging_pol
 Goal: real X, known τ(x) and baseline, seeded draws, validation of P(y) bounds. YOU design τ (D-4).
 Covers: AC-5 · Files: src/cde/sim/semisynthetic.py, tests/sim/test_semisynthetic.py · Depends: T-003, D-4 · Check: `pytest tests/sim` · Risk: red (R2)
 
-## T-009 Ground-truth policy value [todo]
+## T-009 Ground-truth policy value [review]
 Goal: Horvitz–Thompson V̂(π) on the hold-out with bootstrap CI (real mode); exact V(π) (semi-synthetic mode).
 Covers: AC-6 · Files: src/cde/eval/truth.py, tests/eval/test_truth.py · Depends: T-005, T-008 · Check: `pytest tests/eval/test_truth.py` · Risk: amber
 
