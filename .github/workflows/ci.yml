@@ -1,0 +1,83 @@
+# claude-kit CI. This is the one gate the agent cannot edit its way around, provided you
+# protect `main`: GitHub > Settings > Branches > require the "check", "integrity" and "secrets" jobs,
+# no force-push, and require a PR. Do this even if you work alone.
+#
+# It runs the same definition of done as the local Stop hook (.claude/gates.json), plus a test-integrity
+# diff, a diff-size budget, a new-dependency report and a secret scan.
+# Escape hatches are PR labels that only you add: "test-change-approved" and "large-change".
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4   # needed for the claude-kit scripts, whatever your stack is
+        with:
+          node-version: 22
+
+      # ---- Toolchain: Python 3.12 via uv (D-1); versions pinned by uv.lock ----
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+
+      - name: Check (gates.json "ci", falling back to "stop")
+        run: node .claude/hooks/claude-kit/stop-gate.mjs --ci
+
+  integrity:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test integrity (deleted / weakened / skipped tests, snapshot rewrites)
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'test-change-approved') }}
+        run: node .claude/hooks/claude-kit/test-integrity.mjs --base "origin/${{ github.base_ref }}"
+
+      - name: Diff size budget (600 changed lines, lockfiles excluded; label "large-change" to override)
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'large-change') }}
+        run: |
+          n=$(git diff --numstat "origin/${{ github.base_ref }}...HEAD" -- . \
+              ':(exclude)*.lock' ':(exclude)*-lock.json' ':(exclude)*-lock.yaml' ':(exclude)go.sum' \
+              | awk '{a+=$1+$2} END {print a+0}')
+          echo "Changed lines: $n (budget 600)"
+          if [ "$n" -gt 600 ]; then echo "Too big to review well. Split the task, or add the 'large-change' label."; exit 1; fi
+
+      - name: New dependency report (read this in every PR)
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" -- \
+            '**/package.json' '**/requirements*.txt' '**/pyproject.toml' '**/go.mod' \
+            '**/Cargo.toml' '**/*.csproj' '**/Gemfile' '**/composer.json' \
+            | grep -E '^\+[^+]' || echo "No dependency manifest changes."
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Free for personal accounts; organization accounts need a GITLEAKS_LICENSE secret.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Optional (tier S for anything web-facing): static analysis.
+  # semgrep:
+  #   runs-on: ubuntu-latest
+  #   container: semgrep/semgrep
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: semgrep scan --config auto --error

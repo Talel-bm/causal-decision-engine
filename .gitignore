@@ -1,0 +1,18 @@
+# claude-kit
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Project data and outputs (never committed; see docs/SPEC.md Constraints)
+data/
+results/

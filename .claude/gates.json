@@ -1,0 +1,24 @@
+{
+  "_help": {
+    "stop": "Fast check the Stop hook runs when code changed (typecheck + lint + fast tests, ideally < 60s). Example: [{\"name\": \"check\", \"run\": \"npm run check\", \"timeoutSec\": 300}]",
+    "ci": "Full check CI runs via `node .claude/hooks/claude-kit/stop-gate.mjs --ci` (falls back to stop). Example: [{\"name\": \"full\", \"run\": \"npm run check:full\"}]",
+    "baseBranch": "Branch that test-integrity and /review compare against.",
+    "protect": "Globs Claude may never edit, e.g. \"src/generated/**\", \"migrations/applied/**\".",
+    "extraDeny": "Regexes; shell commands matching them are denied, e.g. \"prisma migrate reset\".",
+    "tests": "Optional: test-file globs if your layout is unusual (defaults cover *.test.*, *.spec.*, test_*.py, *_test.go, tests/, __tests__/ ...).",
+    "placeholders": "Set to false to stop the Stop hook flagging new TODO/FIXME/NotImplemented lines."
+  },
+  "version": 1,
+  "baseBranch": "main",
+  "stop": [
+    {
+      "name": "check",
+      "run": "uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -q",
+      "timeoutSec": 300
+    }
+  ],
+  "ci": [],
+  "protect": [],
+  "extraDeny": [],
+  "placeholders": true
+}
