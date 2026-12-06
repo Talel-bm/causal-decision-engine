@@ -65,3 +65,10 @@
 - Date: 2026-12-06 · Status: accepted
 - Decision: budget = fraction of the population; value = incremental conversions per 1,000 customers vs treat-nobody; Qini/AUUC implemented in this repo (no sklift).
 - Consequences: <you write>
+
+## D-009 Performance budget for the full run (AC-12, R4)
+- Date: 2026-12-06 · Status: accepted
+- Context: measured in T-019 (docs/plans/T-019-timing-findings.md): Hillstrom full grid 9.7 min; Criteo 1,243-1,526 s per cell, mostly scoring the 13M-row hold-out, so the 50-cell grid extrapolates to ~19 h on the 2-core laptop.
+- Options: shrink Criteo to fit 60 min (200k pool, 1M hold-out, 18 cells; ~3.6× wider real-mode truth CI); keep the full grid as an overnight run (~19 h); middle ground with a 2M hold-out (~6 h).
+- Decision: keep the full v1 grid unchanged (1M pool, full hold-out, 5 seeds, 5 γ, both modes); AC-12's budget becomes an overnight run (~19 h measured/extrapolated). The smoke config's ≤ 60 s CI budget is unchanged.
+- Consequences: <you write>
