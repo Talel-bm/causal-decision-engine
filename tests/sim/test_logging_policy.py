@@ -61,8 +61,12 @@ def test_reported_propensity_is_the_true_one_ips_recovers_treated_mean() -> None
 
 def test_propensity_is_calibrated_within_deciles() -> None:
     logged = simulate_logging(rct(60_000, seed=2), P_RCT, 1.0, {"X_0": 1.0}, seed=2).data
-    binned = logged.with_columns(pl.col("e").bin_quantiles(10, labels=[str(i) for i in range(10)]).alias("bin"))
-    stats = binned.group_by("bin").agg(pl.col("t").mean().alias("share"), pl.col("e").mean().alias("e"))
+    binned = logged.with_columns(
+        pl.col("e").bin_quantiles(10, labels=[str(i) for i in range(10)]).alias("bin")
+    )
+    stats = binned.group_by("bin").agg(
+        pl.col("t").mean().alias("share"), pl.col("e").mean().alias("e")
+    )
     gap = (stats["share"] - stats["e"]).abs().max()
     assert isinstance(gap, float)
     assert gap < 0.03
