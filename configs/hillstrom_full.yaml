@@ -1,0 +1,25 @@
+# Full v1 run on Hillstrom (D-004: Womens vs No E-Mail, conversion; a noisy sanity check).
+name: hillstrom-full
+seeds: [0, 1, 2, 3, 4]
+dataset:
+  name: hillstrom
+  treatment: womens
+  outcome: conversion
+split:
+  holdout_frac: 0.3
+modes: [real, semisynthetic]
+simulator:
+  gammas: [0.0, 0.5, 1.0, 2.0, 4.0]
+  eps: 0.05
+  engagement: {X_recency: -1.0, X_history: 1.0}
+  log1p: [X_history]
+semisynthetic:
+  target_ate: 0.005
+  tau_feature: X_history
+learners: [s, t, x, dr]
+budgets: [0.1, 0.2, 0.3, 0.5, 0.7]
+estimators: [ips, snips, dr]
+ope:
+  clip: 0.01
+  bootstrap: 200
+crossfit_folds: 5

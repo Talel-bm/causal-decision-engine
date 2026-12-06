@@ -9,6 +9,7 @@ A policy "treat the top b fraction by score" is applied separately on L (for OPE
 (for truth). This is valid because L keeps the pool's covariate distribution (T-007).
 """
 
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -127,6 +128,14 @@ def _run_gamma(
 ) -> bool:
     rows, qini_rows, prop_rows = tables
     seed, sim = ctx["seed"], cfg.simulator
+    clock = time.perf_counter()
+
+    def lap(stage: str) -> None:
+        nonlocal clock
+        now = time.perf_counter()
+        log(f"  {stage}: {now - clock:.1f} s")
+        clock = now
+
     logged_df = simulate_logging(
         pool,
         p_rct,
@@ -141,9 +150,11 @@ def _run_gamma(
     x_l = logged_df.select(features).to_numpy()
     x_h = hold.select(features).to_numpy()
     logged = {c: logged_df[c].to_numpy() for c in ("t", "y", "e", "row_id")}
+    lap(f"simulate logging ({len(logged_df)} rows)")
     logged["mu0"], logged["mu1"] = crossfit_outcomes(
         x_l, logged["t"], logged["y"], cfg.crossfit_folds, seed
     )
+    lap("cross-fitted outcome model for DR")
     t_h, y_h, id_h = hold["t"].to_numpy(), hold["y"].to_numpy(), hold["row_id"].to_numpy()
     semi = "tau" in hold.columns
     nobody = np.zeros(len(id_h), dtype=np.int8)
@@ -171,7 +182,9 @@ def _run_gamma(
     for name in cfg.learners:
         try:
             learner = make_learner(name, cfg, seed).fit(x_l, logged["t"], logged["y"])
+            lap(f"fit {name}")
             scores[name] = ("learner", learner.predict(x_l), learner.predict(x_h))
+            lap(f"predict {name} on logs + hold-out")
         except Exception as exc:  # a failing learner must not stop the others (AC-10)
             log(f"FAILED learner {name} at {ctx}: {exc!r}")
             scores[name] = exc
@@ -182,6 +195,7 @@ def _run_gamma(
         tau_l = logged_df["tau"].to_numpy()
         scores["oracle"] = ("baseline", tau_l, hold["tau"].to_numpy())
 
+    lap("baselines")
     failed = False
     for policy_name, entry in [*scores.items(), ("random", None)]:
         if isinstance(entry, Exception):
@@ -246,4 +260,5 @@ def _run_gamma(
                     ctx
                     | {"policy": policy_name, "frac": float(f), "qini": float(value), "auuc": area}
                 )
+    lap("policies, truth, OPE and Qini")
     return failed

@@ -1,0 +1,23 @@
+# Full v1 run on Criteo (D-003: fit on a 1M stratified pool, truth on the remaining ~13M rows).
+name: criteo-full
+seeds: [0, 1, 2, 3, 4]
+dataset:
+  name: criteo
+  outcome: conversion
+split:
+  pool_size: 1000000
+modes: [real, semisynthetic]
+simulator:
+  gammas: [0.0, 0.5, 1.0, 2.0, 4.0]
+  eps: 0.05
+  engagement: auto
+semisynthetic:
+  target_ate: 0.002
+  tau_feature: X_f0
+learners: [s, t, x, dr]
+budgets: [0.1, 0.2, 0.3, 0.5, 0.7]
+estimators: [ips, snips, dr]
+ope:
+  clip: 0.01
+  bootstrap: 200
+crossfit_folds: 5

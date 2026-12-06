@@ -81,9 +81,10 @@ Covers: AC-11 (run, no-overwrite, determinism), AC-12 (smoke timing) · Files: s
 Goal: the 4 figures from metrics.parquet; `cde report` regenerates them without refitting.
 Covers: AC-10 (figures), AC-11 (report example) · Files: src/cde/report/figures.py, src/cde/cli.py, tests/report/test_figures.py · Depends: T-017, matplotlib approval · Check: `pytest tests/report` (files exist, no fit in the log) · Risk: green
 
-## T-019 Full-run timing (measurement) [todo]
+## T-019 Full-run timing (measurement) [in-progress]
 Input from T-012 (2026-12-06, 2 cores, 430k rows): fit S 3.6 s · T 3.5 s · X 11.8 s · DR 38.3 s; predict(430k) S 4.9 s · T 5.1 s · X 8.5 s · DR 2.3 s.
 Extrapolated: predicting on the 13M Criteo hold-out costs ~10 min per (γ, seed), so ~4 h for 5 γ × 5 seeds, far over AC-12's 60 min. Options are needed (you decide).
+Measured 2026-12-06 (docs/plans/T-019-timing-findings.md): Hillstrom full grid 9.7 min; Criteo 1,243-1,526 s per cell, so the 50-cell grid extrapolates to ~19 h. Waiting for your choice of reduction.
 Goal: run the full v1 config on your laptop and record the wall time per stage; if it is over 60 min, propose a sample or seed reduction (D-7).
 Covers: AC-12 (full run) · Files: configs/full.yaml, docs/PROGRESS.md · Depends: T-017 · Check: manual: timed run, numbers recorded · Risk: amber (R4)
 
