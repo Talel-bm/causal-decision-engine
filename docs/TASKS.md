@@ -53,7 +53,7 @@ Covers: AC-9 · Files: src/cde/policy/budget.py, tests/policy/test_budget.py · 
 Goal: shared `fit/predict` interface, NotFittedError; S and T learners on LightGBM.
 Covers: AC-7 (S/T examples, predict-before-fit edge) · Files: src/cde/cate/{base,meta}.py, tests/cate/test_st_learners.py · Depends: T-008, LightGBM + scikit-learn approval · Check: `pytest tests/cate` · Risk: amber
 
-## T-012 X-learner + DR-learner with cross-fitting [todo]
+## T-012 X-learner + DR-learner with cross-fitting [review]
 Goal: X-learner; DR-learner with K-fold cross-fitting, exposed fold assignment, empty-arm fold error.
 Covers: AC-7 (heterogeneity example, leak test, empty-fold edge) · Files: src/cde/cate/{xlearner,drlearner,crossfit}.py, tests/cate/test_x_dr_learners.py · Depends: T-011 · Check: `pytest tests/cate` · Risk: amber (R3: read every line)
 
@@ -82,6 +82,8 @@ Goal: the 4 figures from metrics.parquet; `cde report` regenerates them without 
 Covers: AC-10 (figures), AC-11 (report example) · Files: src/cde/report/figures.py, src/cde/cli.py, tests/report/test_figures.py · Depends: T-017, matplotlib approval · Check: `pytest tests/report` (files exist, no fit in the log) · Risk: green
 
 ## T-019 Full-run timing (measurement) [todo]
+Input from T-012 (2026-12-06, 2 cores, 430k rows): fit S 3.6 s · T 3.5 s · X 11.8 s · DR 38.3 s; predict(430k) S 4.9 s · T 5.1 s · X 8.5 s · DR 2.3 s.
+Extrapolated: predicting on the 13M Criteo hold-out costs ~10 min per (γ, seed), so ~4 h for 5 γ × 5 seeds, far over AC-12's 60 min. Options are needed (you decide).
 Goal: run the full v1 config on your laptop and record the wall time per stage; if it is over 60 min, propose a sample or seed reduction (D-7).
 Covers: AC-12 (full run) · Files: configs/full.yaml, docs/PROGRESS.md · Depends: T-017 · Check: manual: timed run, numbers recorded · Risk: amber (R4)
 
