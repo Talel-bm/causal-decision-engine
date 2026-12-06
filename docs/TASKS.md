@@ -13,7 +13,7 @@ Milestones (proposed, SPEC Open question 3): M1 = T-001..T-009 · M2 = T-010..T-
 Goal: thinnest end-to-end path: uv project, `cde --version` CLI, one unit test, one integration test (CLI subprocess), ruff, mypy, the check command, CI green.
 Covers: infra · Files: pyproject.toml, uv.lock, .python-version, src/cde/{__init__,cli,__main__}.py, tests/{test_version,test_cli_integration}.py, .claude/gates.json, .github/workflows/ci.yml, AGENTS.md, .gitignore · Depends: D-1 (uv), approval of pytest/ruff/mypy · Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -q` passes locally; CI `check` job green · Risk: green · Plan: docs/plans/T-001-walking-skeleton.md
 
-## T-002 SPIKE: verify the datasets (timebox 2 h) [todo]
+## T-002 SPIKE: verify the datasets (timebox 2 h) [review]
 Goal: download Hillstrom and Criteo v2.1 by hand; measure row counts, arm shares and outcome rates per arm; record SHA-256, sizes and licence terms; time a 1M-row sample. Ends in: answers to SPEC Open question 1 and inputs for D-5/D-7. No product code.
 Covers: SPEC Open questions 1 and 4, D-5, D-7 · Files: docs/plans/T-002-datasets-findings.md · Depends: - · Check: findings doc with a measured number for each item · Risk: green
 
