@@ -79,6 +79,8 @@ writes a deterministic sample.
   - Example (draft): Criteo sample `n=1_000_000, seed=0` run twice → identical `row_id` sets.
   - Edge (draft): dataset file missing → exit code 2, message names `cde data fetch hillstrom`, no traceback.
   - Edge (draft): downloaded file checksum mismatch → file deleted from cache, exit code 2, "checksum mismatch".
+  - Rule (from T-002): Criteo's `exposure` is post-treatment and is never a feature. Criteo `t` is assignment
+    (intent-to-treat; only 3.6% of treated rows were exposed).
   - Verified by: unit (tiny fixture CSV in `tests/fixtures/`); integration marked `@data` (real files, not run in CI).
 
 - **AC-2 Randomization check.** The run reports a balance table: the standardized mean difference
@@ -90,6 +92,10 @@ writes a deterministic sample.
 
 - **AC-3 Hold-out split.** The data splits into disjoint hold-out H and pool P, stratified by `t`,
   with fraction `holdout_frac` (default 0.3). The split is fully determined by `seed`.
+  Criteo (D-003): instead of a fraction, a stratified pool of `pool_size` rows (default 1,000,000) is drawn and
+  **H = all remaining rows** (~13M).
+  - Example (draft): 1,000 rows, 400 treated, `pool_size = 100` → |P| = 100 with 40 ± 1 treated, |H| = 900, H ∩ P = ∅.
+  - Edge (draft): `pool_size` ≥ number of rows → config validation error.
   - Example (draft): 1,000 rows, 400 treated, frac 0.3 → |H| = 300, treated in H = 120 ± 1, H ∩ P = ∅.
   - Example (draft): same data + same seed twice → identical H.
   - Edge (draft): `holdout_frac = 0` or `1` → config validation error before any work.
@@ -218,6 +224,9 @@ writes a deterministic sample.
 
 ## Decisions needed
 <!-- Claude does not choose. You decide and record each one in DECISIONS.md. -->
+Decided 2026-12-06: D-1 → DECISIONS D-001 (uv); D-2 → D-002 (polars + numpy); D-5 and D-7 → D-003 (Criteo from
+Criteo's HF account, truth on all remaining rows; D-7 option A no longer exists, the official link returns 404).
+Open question 1 → D-004 (Womens + conversion, Hillstrom = sanity check). Still open: D-3, D-4, D-6, D-8.
 
 **D-1 Environment and package manager.** Cost to reverse: low (half a day).
 - A: uv + `pyproject.toml` + `uv.lock`. Fast, lockfile, used in your notes. Drawback: a newer tool, and the CI step needs `astral-sh/setup-uv`.

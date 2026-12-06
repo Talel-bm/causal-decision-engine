@@ -11,3 +11,35 @@
 - Options: <A: ... (pros/cons, cost to reverse)>; <B: ...>
 - Decision: <what you chose, in your own words>
 - Consequences: <what becomes easier or harder; what would make us revisit this>
+
+<!-- Entries below were recorded by Claude on 2026-12-06 from your in-session answers.
+     "Decision" quotes the option you picked; "Consequences" is yours to write in your own words. -->
+
+## D-001 Environment: uv + Python 3.12 (SPEC D-1)
+- Date: 2026-12-06 · Status: accepted
+- Context: walking skeleton T-001; uv 0.13.9 and CPython 3.12.16 already installed.
+- Options: A uv; B pip + venv; C Poetry (see SPEC D-1).
+- Decision: A, uv with Python pinned to 3.12; dev tools pytest, ruff, mypy (approved with the T-001 plan).
+- Consequences: <you write>
+
+## D-002 Dataframe layer: polars + numpy (SPEC D-2)
+- Date: 2026-12-06 · Status: accepted
+- Context: Criteo is 14M rows (311 MB gzip); models need numpy arrays. Stats at decision time: numpy 282M/wk (2006), polars 20M/wk (2021).
+- Options: polars + numpy; pandas + pyarrow + numpy; duckdb + numpy.
+- Decision: polars for I/O and transforms, numpy at the model boundary.
+- Consequences: <you write>
+
+## D-003 Criteo source and real-mode truth (SPEC D-5, D-7)
+- Date: 2026-12-06 · Status: accepted
+- Context: T-002 found the official link dead (HTTP 404, storage host NXDOMAIN). Criteo's own HF copy matches its published SHA-256.
+  On a 30% hold-out of a 1M sample, the conversion MDE (0.066 pt) is close to the ATE (0.115 pt).
+- Options: HF + fit on a 1M pool / truth on all ~13M remaining rows; HF + 30% of 1M; HF + 30% of 3M.
+- Decision: HF source (sha256 2716e1bf…f616dc), fit on a sampled pool, real-mode truth on all remaining rows.
+- Consequences: <you write>
+
+## D-004 Hillstrom treatment and outcome (SPEC Open question 1)
+- Date: 2026-12-06 · Status: accepted
+- Context: Womens vs None conversion, ATE +0.31 pt, 30% hold-out MDE 0.42 pt (T-002).
+- Options: switch to visit; keep conversion as a sanity check; Mens + conversion.
+- Decision: Womens E-Mail vs No E-Mail, outcome conversion; Hillstrom is a noisy sanity check, real-mode conclusions come from Criteo + semi-synthetic.
+- Consequences: <you write>
