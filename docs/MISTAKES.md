@@ -8,3 +8,4 @@
 
 | # | Date | What happened | Class | Fix (type + link) | Promote to kit? |
 |---|------|---------------|-------|-------------------|-----------------|
+| 1 | 2026-12-06 | Unanchored `data/` in .gitignore (T-001) also ignored `src/cde/data/` and `tests/data/`. The T-003 commit missed the code, and ruff (which honours .gitignore) skipped those files, so the local check was green while a fresh clone failed lint. Caught by a clean-clone check before handoff. | (b) | Anchored to `/data/`, `/results/` (91cac5e). Proposed: run the check in a fresh clone before reporting a task done; a test or CI step asserting that every `src/**/*.py` is tracked. | yes: clean-clone check |
