@@ -65,7 +65,7 @@ Covers: AC-8 (IPS/SNIPS examples, out-of-range and no-support edges) · Files: s
 Goal: DR estimator (cross-fitted outcome model); coverage test over 200 seeds (marked slow if > 10 s).
 Covers: AC-8 (DR example, CI coverage example) · Files: src/cde/ope/dr.py, tests/ope/test_dr.py, tests/ope/test_coverage.py · Depends: T-012, T-013 · Check: `pytest tests/ope` · Risk: amber (R3)
 
-## T-015 Qini / AUUC [todo]
+## T-015 Qini / AUUC [review]
 Goal: Qini curve and AUUC on the randomized hold-out (own code or sklift, per D-8).
 Covers: AC-10 (Qini example) · Files: src/cde/eval/qini.py, tests/eval/test_qini.py · Depends: T-005, D-8 · Check: `pytest tests/eval/test_qini.py` · Risk: amber
 
