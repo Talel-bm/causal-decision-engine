@@ -15,4 +15,6 @@ __pycache__/
 
 # Project data and outputs (never committed; see docs/SPEC.md Constraints)
 /data/
-/results/
+/results/*
+!/results/hillstrom-full/
+!/results/criteo-full/

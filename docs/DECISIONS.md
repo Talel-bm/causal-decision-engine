@@ -72,3 +72,9 @@
 - Options: shrink Criteo to fit 60 min (200k pool, 1M hold-out, 18 cells; ~3.6× wider real-mode truth CI); keep the full grid as an overnight run (~19 h); middle ground with a 2M hold-out (~6 h).
 - Decision: keep the full v1 grid unchanged (1M pool, full hold-out, 5 seeds, 5 γ, both modes); AC-12's budget becomes an overnight run (~19 h measured/extrapolated). The smoke config's ≤ 60 s CI budget is unchanged.
 - Consequences: <you write>
+
+## D-010 Where the headline run's results live (SPEC open question 5)
+- Date: 2026-12-06 · Status: accepted
+- Options: commit results/<run_id>/ to the repo; or attach a zip to a GitHub release.
+- Decision: commit the headline runs (results/hillstrom-full/, results/criteo-full/: config, metrics, qini, propensity, run.log, figures) to the repo. Other runs stay ignored.
+- Consequences: <you write>

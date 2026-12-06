@@ -88,7 +88,8 @@ Measured 2026-12-06 (docs/plans/T-019-timing-findings.md): Hillstrom full grid 9
 Goal: run the full v1 config on your laptop and record the wall time per stage; if it is over 60 min, propose a sample or seed reduction (D-7).
 Covers: AC-12 (full run) · Files: configs/full.yaml, docs/PROGRESS.md · Depends: T-017 · Check: manual: timed run, numbers recorded · Risk: amber (R4)
 
-## T-020 Headline run + results storage [todo]
+## T-020 Headline run + results storage [in-progress]
+Storage: in the repo (D-010). Criteo full run started 2026-12-06 in the background (~19 h).
 Goal: produce the committed headline run (small parquet in the repo or a release asset, per SPEC Open question 5).
 Covers: AC-13 (run id that exists) · Files: results/<run_id>/ or a release note · Depends: T-018, T-019 · Check: manual: the run id resolves · Risk: green
 
