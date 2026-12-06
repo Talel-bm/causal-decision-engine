@@ -14,5 +14,5 @@ __pycache__/
 .pytest_cache/
 
 # Project data and outputs (never committed; see docs/SPEC.md Constraints)
-data/
-results/
+/data/
+/results/
