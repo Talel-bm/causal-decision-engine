@@ -45,7 +45,7 @@ Covers: AC-5 · Files: src/cde/sim/semisynthetic.py, tests/sim/test_semisyntheti
 Goal: Horvitz–Thompson V̂(π) on the hold-out with bootstrap CI (real mode); exact V(π) (semi-synthetic mode).
 Covers: AC-6 · Files: src/cde/eval/truth.py, tests/eval/test_truth.py · Depends: T-005, T-008 · Check: `pytest tests/eval/test_truth.py` · Risk: amber
 
-## T-010 Budget policy + baselines [todo]
+## T-010 Budget policy + baselines [review]
 Goal: top-⌊b·n⌋ by score with row_id tie-break; random, likely-converter and oracle baselines.
 Covers: AC-9 · Files: src/cde/policy/budget.py, tests/policy/test_budget.py · Depends: T-001 · Check: `pytest tests/policy` · Risk: green
 
