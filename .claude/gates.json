@@ -17,7 +17,18 @@
       "timeoutSec": 300
     }
   ],
-  "ci": [],
+  "ci": [
+    {
+      "name": "check",
+      "run": "uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest -q",
+      "timeoutSec": 600
+    },
+    {
+      "name": "slow-tests",
+      "run": "uv run pytest -q -m slow",
+      "timeoutSec": 1200
+    }
+  ],
   "protect": [],
   "extraDeny": [],
   "placeholders": true

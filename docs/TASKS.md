@@ -61,7 +61,7 @@ Covers: AC-7 (heterogeneity example, leak test, empty-fold edge) · Files: src/c
 Goal: IPS/SNIPS estimates, 95% bootstrap CI, ESS, propensity validation and clipping, "no support" handling.
 Covers: AC-8 (IPS/SNIPS examples, out-of-range and no-support edges) · Files: src/cde/ope/{ips,bootstrap}.py, tests/ope/test_ips.py · Depends: T-001 · Check: `pytest tests/ope` · Risk: amber
 
-## T-014 DR off-policy estimator + coverage test [todo]
+## T-014 DR off-policy estimator + coverage test [review]
 Goal: DR estimator (cross-fitted outcome model); coverage test over 200 seeds (marked slow if > 10 s).
 Covers: AC-8 (DR example, CI coverage example) · Files: src/cde/ope/dr.py, tests/ope/test_dr.py, tests/ope/test_coverage.py · Depends: T-012, T-013 · Check: `pytest tests/ope` · Risk: amber (R3)
 

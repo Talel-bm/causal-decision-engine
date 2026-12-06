@@ -40,8 +40,11 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers -m 'not data'"
-markers = ["data: needs the real dataset files in data/raw (run with `uv run pytest -m data`)"]
+addopts = "-ra --strict-markers -m 'not data and not slow'"
+markers = [
+    "data: needs the real dataset files in data/raw (run with `uv run pytest -m data`)",
+    "slow: statistical tests over many seeds; CI runs them (`uv run pytest -m slow`)",
+]
 
 [dependency-groups]
 dev = [
