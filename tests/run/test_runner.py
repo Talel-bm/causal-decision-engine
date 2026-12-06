@@ -127,3 +127,14 @@ def test_same_config_same_metrics() -> None:
     a = run_experiment(cfg, Path("unused"), log=quiet).metrics
     b = run_experiment(cfg, Path("unused"), log=quiet).metrics
     assert a.equals(b)
+
+
+def test_truth_nobody_and_propensity_histogram(real_run: runner.RunResult) -> None:
+    m = real_run.metrics.filter(pl.col("status") == "ok")
+    zero_budget = m.filter(pl.col("budget") == 0.1)
+    assert zero_budget["truth_nobody"].n_unique() == 1  # H does not depend on gamma
+    hist = real_run.propensity
+    assert hist.group_by("gamma").len()["len"].to_list() == [20, 20]
+    logged = m.group_by("gamma").agg(pl.col("n_logged").first()).sort("gamma")
+    totals = hist.group_by("gamma").agg(pl.col("count").sum()).sort("gamma")
+    assert totals["count"].to_list() == logged["n_logged"].to_list()

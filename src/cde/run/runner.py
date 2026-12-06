@@ -39,6 +39,7 @@ from cde.sim.semisynthetic import make_semisynthetic
 # Randomization probability by design (T-002): Hillstrom arms are equal-sized; Criteo is 85/15.
 P_RCT = {"hillstrom": 0.5, "criteo": 0.85, "synthetic": 0.5}
 QINI_POINTS = 101
+PROPENSITY_BINS = 20
 
 Log = Callable[[str], None]
 
@@ -47,6 +48,7 @@ Log = Callable[[str], None]
 class RunResult:
     metrics: pl.DataFrame
     qini: pl.DataFrame
+    propensity: pl.DataFrame  # histogram of logged e(x) per (seed, mode, gamma)
     failed: bool
 
 
@@ -88,6 +90,7 @@ def run_experiment(cfg: ExperimentConfig, data_root: Path, log: Log = print) -> 
         log("WARNING: randomization check failed; hold-out truth may be biased")
     rows: list[dict[str, Any]] = []
     qini_rows: list[dict[str, Any]] = []
+    prop_rows: list[dict[str, Any]] = []
     failed = False
     p_rct = P_RCT[cfg.dataset.name]
     for seed in cfg.seeds:
@@ -108,8 +111,9 @@ def run_experiment(cfg: ExperimentConfig, data_root: Path, log: Log = print) -> 
                 ctx = {"dataset": cfg.dataset.name, "mode": mode, "gamma": gamma, "seed": seed}
                 sizes = f"pool {pool.height}, hold-out {hold.height}"
                 log(f"seed={seed} mode={mode} gamma={gamma}: {sizes}")
-                failed |= _run_gamma(cfg, pool, hold, p_rct, ctx, rows, qini_rows, log)
-    return RunResult(pl.DataFrame(rows), pl.DataFrame(qini_rows), failed)
+                tables = (rows, qini_rows, prop_rows)
+                failed |= _run_gamma(cfg, pool, hold, p_rct, ctx, tables, log)
+    return RunResult(pl.DataFrame(rows), pl.DataFrame(qini_rows), pl.DataFrame(prop_rows), failed)
 
 
 def _run_gamma(
@@ -118,10 +122,10 @@ def _run_gamma(
     hold: pl.DataFrame,
     p_rct: float,
     ctx: dict[str, Any],
-    rows: list[dict[str, Any]],
-    qini_rows: list[dict[str, Any]],
+    tables: tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]],
     log: Log,
 ) -> bool:
+    rows, qini_rows, prop_rows = tables
     seed, sim = ctx["seed"], cfg.simulator
     logged_df = simulate_logging(
         pool,
@@ -142,6 +146,16 @@ def _run_gamma(
     )
     t_h, y_h, id_h = hold["t"].to_numpy(), hold["y"].to_numpy(), hold["row_id"].to_numpy()
     semi = "tau" in hold.columns
+    nobody = np.zeros(len(id_h), dtype=np.int8)
+    if semi:
+        truth_nobody = exact_value(hold["mu0"].to_numpy(), hold["tau"].to_numpy(), nobody)
+    else:
+        truth_nobody = ht_value(t_h, y_h, nobody, p_rct).value
+    counts, edges = np.histogram(logged_df["e"].to_numpy(), bins=PROPENSITY_BINS, range=(0, 1))
+    for count, low, high in zip(counts, edges[:-1], edges[1:], strict=True):
+        prop_rows.append(
+            ctx | {"bin_low": float(low), "bin_high": float(high), "count": int(count)}
+        )
     e = logged["e"]
     overlap = {
         "n_logged": len(e),
@@ -215,6 +229,7 @@ def _run_gamma(
                         "truth": truth[0],
                         "truth_low": truth[1],
                         "truth_high": truth[2],
+                        "truth_nobody": truth_nobody,
                         "estimate": est.value,
                         "est_low": est.low,
                         "est_high": est.high,

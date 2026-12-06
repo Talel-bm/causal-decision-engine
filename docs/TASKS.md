@@ -77,7 +77,7 @@ Covers: AC-10 (row count example, failed-learner edge) · Files: src/cde/run/{ru
 Goal: `cde run <config>` writes `results/<run_id>/` (resolved config, metrics, log), refuses to overwrite, same seed gives identical metrics; smoke config in CI under 60 s.
 Covers: AC-11 (run, no-overwrite, determinism), AC-12 (smoke timing) · Files: src/cde/cli.py, src/cde/run/rundir.py, tests/test_cli_run.py, .claude/gates.json (add the smoke run to "ci") · Depends: T-016 · Check: `pytest tests/test_cli_run.py` + CI timing · Risk: green
 
-## T-018 Figures + `cde report` [todo]
+## T-018 Figures + `cde report` [review]
 Goal: the 4 figures from metrics.parquet; `cde report` regenerates them without refitting.
 Covers: AC-10 (figures), AC-11 (report example) · Files: src/cde/report/figures.py, src/cde/cli.py, tests/report/test_figures.py · Depends: T-017, matplotlib approval · Check: `pytest tests/report` (files exist, no fit in the log) · Risk: green
 

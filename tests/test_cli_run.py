@@ -34,6 +34,7 @@ def test_run_writes_all_outputs(tmp_path: Path) -> None:
         "config.yaml",
         "metrics.parquet",
         "qini.parquet",
+        "propensity.parquet",
         "run.log",
     }
     metrics = pl.read_parquet(out / "metrics.parquet")
