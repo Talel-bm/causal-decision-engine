@@ -97,6 +97,8 @@ class _Section:
                 raise ConfigError(f"missing key '{self.key(name)}'")
             return default
         value = self.raw[name]
+        if value is None and default is None:  # explicit `null` for an optional key
+            return None
         if isinstance(value, bool) or not isinstance(value, kind):
             names = kind.__name__ if isinstance(kind, type) else "/".join(k.__name__ for k in kind)
             raise ConfigError(f"'{self.key(name)}' must be {names}, got {value!r}")

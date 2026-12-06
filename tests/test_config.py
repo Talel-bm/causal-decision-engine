@@ -149,3 +149,17 @@ def test_invalid_yaml_file(tmp_path: Path) -> None:
     bad.write_text("name: [unclosed", encoding="utf-8")
     with pytest.raises(ConfigError, match="not valid YAML"):
         load_config(bad)
+
+
+def test_explicit_null_for_optional_key_means_default() -> None:
+    raw = smoke()
+    raw["semisynthetic"]["base_rate"] = None
+    assert parse_config(raw).semisynthetic is not None
+    assert parse_config(raw).semisynthetic.base_rate is None  # type: ignore[union-attr]
+
+
+def test_explicit_null_for_required_key_is_rejected() -> None:
+    raw = smoke()
+    raw["semisynthetic"]["target_ate"] = None
+    with pytest.raises(ConfigError, match=r"semisynthetic.target_ate"):
+        parse_config(raw)

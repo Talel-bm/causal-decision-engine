@@ -73,7 +73,7 @@ Covers: AC-10 (Qini example) · Files: src/cde/eval/qini.py, tests/eval/test_qin
 Goal: run the config grid (dataset × mode × γ × learner × budget × estimator) and write one metrics row per cell, failed-learner rows, exit 1 on failure.
 Covers: AC-10 (row count example, failed-learner edge) · Files: src/cde/run/{runner,metrics}.py, tests/run/test_runner.py · Depends: T-006, T-007, T-009..T-015 · Check: `pytest tests/run` · Risk: amber
 
-## T-017 `cde run` CLI, run directory, determinism [todo]
+## T-017 `cde run` CLI, run directory, determinism [review]
 Goal: `cde run <config>` writes `results/<run_id>/` (resolved config, metrics, log), refuses to overwrite, same seed gives identical metrics; smoke config in CI under 60 s.
 Covers: AC-11 (run, no-overwrite, determinism), AC-12 (smoke timing) · Files: src/cde/cli.py, src/cde/run/rundir.py, tests/test_cli_run.py, .claude/gates.json (add the smoke run to "ci") · Depends: T-016 · Check: `pytest tests/test_cli_run.py` + CI timing · Risk: green
 
