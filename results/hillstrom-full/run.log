@@ -1,652 +1,652 @@
 balance: balanced (max |SMD| 0.0086 on X_mens)
 seed=0 mode=real gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.3 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.5 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 2.0 s
-  predict x on logs + hold-out: 1.1 s
-  fit dr: 5.5 s
-  predict dr on logs + hold-out: 0.5 s
-  baselines: 0.7 s
-  policies, truth, OPE and Qini: 5.7 s
-seed=0 mode=real gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18608 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.3 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.4 s
-  predict x on logs + hold-out: 1.2 s
-  fit dr: 5.5 s
-  predict dr on logs + hold-out: 0.4 s
-  baselines: 0.7 s
-  policies, truth, OPE and Qini: 4.4 s
-seed=0 mode=real gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15819 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.9 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.7 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.1 s
-  predict x on logs + hold-out: 0.9 s
-  fit dr: 4.4 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.6 s
-  policies, truth, OPE and Qini: 2.9 s
-seed=0 mode=real gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15620 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.0 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.6 s
-  fit x: 1.2 s
-  predict x on logs + hold-out: 1.0 s
-  fit dr: 4.1 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 3.4 s
-seed=0 mode=real gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15571 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.3 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.1 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 3.5 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 2.9 s
-seed=0 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.8 s
-  fit s: 0.4 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.2 s
-  predict x on logs + hold-out: 0.9 s
-  fit dr: 4.2 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 4.1 s
-seed=0 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18608 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.6 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 3.1 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.7 s
-seed=0 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15819 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.5 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=0 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15620 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=0 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15571 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.5 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=1 mode=real gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.2 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.5 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.3 s
-  predict x on logs + hold-out: 1.0 s
-  fit dr: 4.0 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.6 s
-  policies, truth, OPE and Qini: 3.5 s
-seed=1 mode=real gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18685 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 3.0 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.4 s
-seed=1 mode=real gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15887 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 1.0 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=1 mode=real gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15666 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=1 mode=real gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15705 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=1 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.1 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.3 s
-  predict x on logs + hold-out: 0.9 s
-  fit dr: 3.9 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 4.1 s
-seed=1 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18685 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.6 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.6 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.9 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.7 s
-seed=1 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15887 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=1 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15666 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.3 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.5 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.3 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=1 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15705 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.3 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.4 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.5 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=2 mode=real gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.2 s
-  fit s: 0.4 s
-  predict s on logs + hold-out: 0.7 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.3 s
-  predict x on logs + hold-out: 0.9 s
-  fit dr: 4.1 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.6 s
-  policies, truth, OPE and Qini: 3.5 s
-seed=2 mode=real gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18734 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.6 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.6 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 3.0 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=2 mode=real gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15976 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=2 mode=real gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15841 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.8 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=2 mode=real gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15760 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.1 s
-seed=2 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.5 s
-  fit s: 0.6 s
-  predict s on logs + hold-out: 0.8 s
-  fit t: 0.7 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.2 s
-  predict x on logs + hold-out: 0.9 s
-  fit dr: 4.0 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.6 s
-  policies, truth, OPE and Qini: 4.2 s
-seed=2 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18734 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.6 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.6 s
-  fit x: 1.0 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.9 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.7 s
-seed=2 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15976 rows): 0.0 s
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
   cross-fitted outcome model for DR: 1.7 s
   fit s: 0.2 s
   predict s on logs + hold-out: 0.4 s
   fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 3.0 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.4 s
-seed=2 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15841 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.3 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.4 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=2 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15760 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=3 mode=real gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.1 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.2 s
-  predict x on logs + hold-out: 1.0 s
-  fit dr: 4.0 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 3.6 s
-seed=3 mode=real gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18665 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.6 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
   predict t on logs + hold-out: 0.6 s
   fit x: 1.0 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 2.9 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.4 s
-seed=3 mode=real gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15941 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=3 mode=real gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15726 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
+  predict x on logs + hold-out: 0.6 s
   fit dr: 2.5 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=3 mode=real gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15781 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
+  policies, truth, OPE and Qini: 2.6 s
+seed=0 mode=real gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18608 rows: fit 9304, OPE 9304): 0.0 s
+  cross-fitted outcome model for DR: 1.8 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.5 s
+  fit t: 0.9 s
+  predict t on logs + hold-out: 0.6 s
+  fit x: 0.9 s
+  predict x on logs + hold-out: 0.8 s
+  fit dr: 3.3 s
+  predict dr on logs + hold-out: 0.3 s
+  baselines: 0.6 s
+  policies, truth, OPE and Qini: 2.5 s
+seed=0 mode=real gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15819 rows: fit 7910, OPE 7909): 0.0 s
+  cross-fitted outcome model for DR: 1.8 s
   fit s: 0.2 s
   predict s on logs + hold-out: 0.5 s
   fit t: 0.3 s
   predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
+  fit x: 0.9 s
+  predict x on logs + hold-out: 0.8 s
+  fit dr: 3.1 s
+  predict dr on logs + hold-out: 0.3 s
   baselines: 0.4 s
   policies, truth, OPE and Qini: 2.1 s
-seed=3 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.2 s
+seed=0 mode=real gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15620 rows: fit 7810, OPE 7810): 0.0 s
+  cross-fitted outcome model for DR: 1.6 s
   fit s: 0.3 s
   predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.3 s
-  predict x on logs + hold-out: 1.0 s
-  fit dr: 3.9 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 4.1 s
-seed=3 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18665 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.6 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
   fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
+  predict t on logs + hold-out: 0.6 s
   fit x: 0.9 s
   predict x on logs + hold-out: 0.7 s
-  fit dr: 3.0 s
+  fit dr: 2.7 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.7 s
-seed=3 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15941 rows): 0.0 s
+  policies, truth, OPE and Qini: 1.9 s
+seed=0 mode=real gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15571 rows: fit 7786, OPE 7785): 0.0 s
   cross-fitted outcome model for DR: 1.5 s
   fit s: 0.2 s
   predict s on logs + hold-out: 0.5 s
   fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=3 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15726 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
+  predict t on logs + hold-out: 0.4 s
   fit x: 0.8 s
-  predict x on logs + hold-out: 0.6 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.3 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=3 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15781 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.4 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 1.0 s
-  predict x on logs + hold-out: 0.6 s
-  fit dr: 2.6 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.4 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=4 mode=real gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.2 s
+  policies, truth, OPE and Qini: 2.0 s
+seed=0 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.9 s
   fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.2 s
-  predict x on logs + hold-out: 1.0 s
+  predict s on logs + hold-out: 0.7 s
+  fit t: 0.3 s
+  predict t on logs + hold-out: 0.6 s
+  fit x: 1.1 s
+  predict x on logs + hold-out: 0.8 s
   fit dr: 3.8 s
   predict dr on logs + hold-out: 0.3 s
   baselines: 0.6 s
-  policies, truth, OPE and Qini: 3.7 s
-seed=4 mode=real gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18680 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.7 s
+  policies, truth, OPE and Qini: 4.0 s
+seed=0 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18608 rows: fit 9304, OPE 9304): 0.0 s
+  cross-fitted outcome model for DR: 1.8 s
   fit s: 0.3 s
   predict s on logs + hold-out: 0.5 s
   fit t: 0.3 s
   predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
+  fit x: 0.8 s
   predict x on logs + hold-out: 0.7 s
-  fit dr: 2.9 s
+  fit dr: 2.6 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.4 s
   policies, truth, OPE and Qini: 2.4 s
-seed=4 mode=real gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15953 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.8 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.1 s
-seed=4 mode=real gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15737 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=4 mode=real gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15670 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.4 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.0 s
-seed=4 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
-  simulate logging (29885 rows): 0.0 s
-  cross-fitted outcome model for DR: 2.1 s
-  fit s: 0.3 s
-  predict s on logs + hold-out: 0.6 s
-  fit t: 0.4 s
-  predict t on logs + hold-out: 0.7 s
-  fit x: 1.3 s
-  predict x on logs + hold-out: 1.0 s
-  fit dr: 3.9 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 4.1 s
-seed=4 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
-  simulate logging (18680 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.5 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.9 s
-  predict x on logs + hold-out: 0.8 s
-  fit dr: 2.9 s
-  predict dr on logs + hold-out: 0.3 s
-  baselines: 0.5 s
-  policies, truth, OPE and Qini: 2.8 s
-seed=4 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
-  simulate logging (15953 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.4 s
-  fit s: 0.2 s
-  predict s on logs + hold-out: 0.5 s
-  fit t: 0.3 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
-  predict dr on logs + hold-out: 0.2 s
-  baselines: 0.4 s
-  policies, truth, OPE and Qini: 2.3 s
-seed=4 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
-  simulate logging (15737 rows): 0.0 s
+seed=0 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15819 rows: fit 7910, OPE 7909): 0.0 s
   cross-fitted outcome model for DR: 1.4 s
   fit s: 0.2 s
   predict s on logs + hold-out: 0.4 s
   fit t: 0.2 s
-  predict t on logs + hold-out: 0.5 s
-  fit x: 0.8 s
-  predict x on logs + hold-out: 0.7 s
-  fit dr: 2.6 s
+  predict t on logs + hold-out: 0.3 s
+  fit x: 0.7 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 2.1 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.3 s
-  policies, truth, OPE and Qini: 2.4 s
-seed=4 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
-  simulate logging (15670 rows): 0.0 s
-  cross-fitted outcome model for DR: 1.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=0 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15620 rows: fit 7810, OPE 7810): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.3 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.6 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=0 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15571 rows: fit 7786, OPE 7785): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=1 mode=real gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.6 s
   fit s: 0.2 s
   predict s on logs + hold-out: 0.5 s
   fit t: 0.3 s
   predict t on logs + hold-out: 0.5 s
   fit x: 0.8 s
   predict x on logs + hold-out: 0.7 s
-  fit dr: 2.7 s
+  fit dr: 2.5 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 1.9 s
+seed=1 mode=real gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18685 rows: fit 9342, OPE 9343): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=1 mode=real gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15887 rows: fit 7944, OPE 7943): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=1 mode=real gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15666 rows: fit 7832, OPE 7834): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=1 mode=real gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15705 rows: fit 7852, OPE 7853): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.1 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=1 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.2 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.4 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 2.2 s
+seed=1 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18685 rows: fit 9342, OPE 9343): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.6 s
+seed=1 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15887 rows: fit 7944, OPE 7943): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=1 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15666 rows: fit 7832, OPE 7834): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=1 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15705 rows: fit 7852, OPE 7853): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.3 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.1 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=2 mode=real gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.2 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.5 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.5 s
   predict dr on logs + hold-out: 0.2 s
   baselines: 0.4 s
   policies, truth, OPE and Qini: 2.3 s
+seed=2 mode=real gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18734 rows: fit 9368, OPE 9366): 0.0 s
+  cross-fitted outcome model for DR: 1.2 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=2 mode=real gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15976 rows: fit 7988, OPE 7988): 0.0 s
+  cross-fitted outcome model for DR: 1.1 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=2 mode=real gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15841 rows: fit 7921, OPE 7920): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=2 mode=real gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15760 rows: fit 7880, OPE 7880): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=2 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.3 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.5 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 2.2 s
+seed=2 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18734 rows: fit 9368, OPE 9366): 0.0 s
+  cross-fitted outcome model for DR: 1.1 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.6 s
+seed=2 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15976 rows: fit 7988, OPE 7988): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=2 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15841 rows: fit 7921, OPE 7920): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.3 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=2 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15760 rows: fit 7880, OPE 7880): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.3 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=3 mode=real gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.4 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.3 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.7 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.4 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 2.0 s
+seed=3 mode=real gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18665 rows: fit 9333, OPE 9332): 0.0 s
+  cross-fitted outcome model for DR: 1.1 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=3 mode=real gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15941 rows: fit 7971, OPE 7970): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=3 mode=real gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15726 rows: fit 7864, OPE 7862): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=3 mode=real gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15781 rows: fit 7891, OPE 7890): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=3 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.4 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.5 s
+  fit t: 0.3 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.5 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 2.2 s
+seed=3 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18665 rows: fit 9333, OPE 9332): 0.0 s
+  cross-fitted outcome model for DR: 1.1 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.6 s
+seed=3 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15941 rows: fit 7971, OPE 7970): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.3 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=3 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15726 rows: fit 7864, OPE 7862): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=3 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15781 rows: fit 7891, OPE 7890): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=4 mode=real gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.4 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.5 s
+  fit t: 0.3 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.5 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 1.9 s
+seed=4 mode=real gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18680 rows: fit 9340, OPE 9340): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.7 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 2.1 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=4 mode=real gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15953 rows: fit 7977, OPE 7976): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=4 mode=real gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15737 rows: fit 7868, OPE 7869): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=4 mode=real gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15670 rows: fit 7835, OPE 7835): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.3 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.2 s
+seed=4 mode=semisynthetic gamma=0.0: pool 29885, hold-out 12808
+  simulate logging (29885 rows: fit 14942, OPE 14943): 0.0 s
+  cross-fitted outcome model for DR: 1.3 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.3 s
+  predict t on logs + hold-out: 0.5 s
+  fit x: 0.8 s
+  predict x on logs + hold-out: 0.7 s
+  fit dr: 2.5 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.4 s
+  policies, truth, OPE and Qini: 2.3 s
+seed=4 mode=semisynthetic gamma=0.5: pool 29885, hold-out 12808
+  simulate logging (18680 rows: fit 9340, OPE 9340): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.6 s
+  fit dr: 1.9 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.6 s
+seed=4 mode=semisynthetic gamma=1.0: pool 29885, hold-out 12808
+  simulate logging (15953 rows: fit 7977, OPE 7976): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.2 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=4 mode=semisynthetic gamma=2.0: pool 29885, hold-out 12808
+  simulate logging (15737 rows: fit 7868, OPE 7869): 0.0 s
+  cross-fitted outcome model for DR: 1.0 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.3 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.6 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.7 s
+  predict dr on logs + hold-out: 0.2 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
+seed=4 mode=semisynthetic gamma=4.0: pool 29885, hold-out 12808
+  simulate logging (15670 rows: fit 7835, OPE 7835): 0.0 s
+  cross-fitted outcome model for DR: 0.9 s
+  fit s: 0.1 s
+  predict s on logs + hold-out: 0.4 s
+  fit t: 0.2 s
+  predict t on logs + hold-out: 0.4 s
+  fit x: 0.5 s
+  predict x on logs + hold-out: 0.5 s
+  fit dr: 1.8 s
+  predict dr on logs + hold-out: 0.1 s
+  baselines: 0.3 s
+  policies, truth, OPE and Qini: 1.4 s
 wrote results\hillstrom-full
