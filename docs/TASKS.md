@@ -94,7 +94,7 @@ Storage: in the repo (D-010). The 2026-12-06 full Criteo run was stopped by low 
 Goal: produce the committed headline run (small parquet in the repo or a release asset, per SPEC Open question 5).
 Covers: AC-13 (run id that exists) · Files: results/<run_id>/ or a release note · Depends: T-018, T-019 · Check: manual: the run id resolves · Risk: green
 
-## T-021 README report [todo]
+## T-021 README report [review]
 Goal: the problem, method diagram, headline figure, policy value vs budget, error table with CIs, limits, reproduce command.
 Covers: AC-13 · Files: README.md · Depends: T-020 · Check: manual review checklist in SPEC AC-13 · Risk: green (you edit the prose)
 
