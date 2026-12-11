@@ -89,7 +89,7 @@ Goal: run the full v1 config on your laptop and record the wall time per stage; 
 Covers: AC-12 (full run) · Files: configs/full.yaml, docs/PROGRESS.md · Depends: T-017 · Check: manual: timed run, numbers recorded · Risk: amber (R4)
 
 ## T-020 Headline run + results storage [in-progress]
-Storage: in the repo (D-010). The 2026-12-06 full Criteo run was stopped by low memory in cell 13/50; replaced by configs/criteo_short.yaml (D-011), started 2026-12-10. First result: 3,157 s, but ties were broken by row_id on Criteo's sorted file (D-012); fixed, and both headline runs rerun.
+Storage: in the repo (D-010). The 2026-12-06 full Criteo run was stopped by low memory in cell 13/50; replaced by configs/criteo_short.yaml (D-011), started 2026-12-10. First result: 3,157 s, but ties were broken by row_id on Criteo's sorted file (D-012); fixed. Then the Hillstrom rerun showed OPE CI coverage of 2-22 % for learner policies: OPE used the learners' training rows (D-013); fixed, and both headline runs rerun again.
 Goal: produce the committed headline run (small parquet in the repo or a release asset, per SPEC Open question 5).
 Covers: AC-13 (run id that exists) · Files: results/<run_id>/ or a release note · Depends: T-018, T-019 · Check: manual: the run id resolves · Risk: green
 

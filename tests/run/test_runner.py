@@ -134,6 +134,28 @@ def test_failed_learner_is_recorded_and_others_finish(monkeypatch: pytest.Monkey
     assert result.failed
 
 
+class Memorizer(CateLearner):
+    """Scores 1 exactly the treated converters it was trained on, 0 for any other row."""
+
+    def _fit(self, x: np.ndarray, t: np.ndarray, y: np.ndarray) -> None:
+        self.seen = {row.tobytes() for row in x[(t == 1) & (y == 1)]}
+
+    def _predict(self, x: np.ndarray) -> np.ndarray:
+        return np.array([float(row.tobytes() in self.seen) for row in x])
+
+
+def test_ope_scores_policies_on_rows_the_learners_never_saw(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Regression: OPE used the learners' own training rows, so a learner that memorizes its
+    # training converters looked far better off-policy than on the hold-out.
+    monkeypatch.setattr(runner, "make_learner", lambda name, cfg, seed: Memorizer(seed))
+    cfg = tiny(learners=("s",), estimators=("ips",), seeds=tuple(range(6)))  # SE ~0.007
+    m = run_experiment(cfg, Path("unused"), log=quiet).metrics.filter(pl.col("policy") == "s")
+    bias = (m["estimate"] - m["truth"]).to_numpy()
+    assert abs(bias.mean()) < 0.02, bias
+
+
 def test_same_config_same_metrics() -> None:
     cfg = tiny(learners=("t",), simulator=replace(tiny().simulator, gammas=(2.0,)))
     a = run_experiment(cfg, Path("unused"), log=quiet).metrics

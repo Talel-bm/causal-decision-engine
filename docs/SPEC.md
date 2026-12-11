@@ -62,8 +62,8 @@ writes a deterministic sample.
 3. Split, stratified by treatment: randomized hold-out H (truth) and pool P.
 4. Mode `real`: from P, rejection-sample a logged dataset L(γ) for each confounding strength γ.
    Mode `semisynthetic`: replace outcomes with draws from the known τ(x) model, then do the same.
-5. Fit each CATE learner on L(γ). Build policies: top-k by predicted uplift, for each budget b.
-6. For each policy: OPE estimates (IPS/SNIPS/DR) from L(γ); truth from H (real) or exact (semi-synthetic).
+5. Split L(γ) 50/50 by arm (spec change 2026-12-11, D-013). Fit each CATE learner on the fit half. Build policies: top-k by predicted uplift, for each budget b.
+6. For each policy: OPE estimates (IPS/SNIPS/DR) from the other half of L(γ), rows the learners never saw; truth from H (real) or exact (semi-synthetic).
 7. Write `results/<run_id>/`: `config.yaml` (resolved), `metrics.parquet`, `figures/*.png`, `run.log`.
 
 **F3 Build the report.** `cde report results/<run_id>` regenerates the README figures from the saved metrics, with no refitting.

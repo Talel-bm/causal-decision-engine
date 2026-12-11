@@ -91,3 +91,10 @@
 - Options: seeded random tie order keyed on row_id; shuffle Criteo's row_id once at prepare time; split tie blocks fractionally.
 - Decision: seeded random tie order (splitmix64 hash of row_id and the run seed), in both top-k policies and Qini curves. The first criteo-short and hillstrom-full results were discarded and rerun.
 - Consequences: <you write>
+
+## D-013 Out-of-sample OPE: split the logs into fit and evaluation halves (fixes a T-016 bug)
+- Date: 2026-12-11 · Status: accepted
+- Context: the runner fit each learner on the logs and then estimated its policy's value with OPE on the same logged rows. Learners partly recall who converted, so on Hillstrom learner policies were overestimated by 5-7 conversions per 1,000 and the 95 % CIs covered the truth 2-22 % of the time; random and oracle policies (no fitted scores) were close to unbiased. The hold-out truth was not affected.
+- Options: split the logs 50/50 (fit half, OPE half); cross-fit learner scores (K fits per learner, ~5× the fitting time).
+- Decision: split each logged dataset 50/50, stratified by arm (`split_fraction`, seeded). Learners and the likely-converters model fit on one half; OPE, including the DR outcome model's cross-fitting, uses the other half. The same fitted policy is scored by OPE and by the hold-out truth.
+- Consequences: <you write>

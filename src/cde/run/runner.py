@@ -63,6 +63,9 @@ def load_dataset(cfg: ExperimentConfig, data_root: Path) -> pl.DataFrame:
     return make_synthetic(d.n_rows, seed=0).drop("mu0", "tau")
 
 
+LOG_EVAL_FRAC = 0.5  # share of the logged rows held out from fitting, for OPE (D-013)
+
+
 def make_learner(name: str, cfg: ExperimentConfig, seed: int) -> CateLearner:
     if name == "dr":
         return DRLearner(seed=seed, folds=cfg.crossfit_folds)
@@ -149,11 +152,16 @@ def _run_gamma(
         log1p=sim.log1p,
         min_rows=sim.min_rows,
     ).data
+    # Learners fit on one half of the logs; OPE scores their policies on the other half, so
+    # no learner is evaluated on rows it was trained on (D-013).
+    fit_df, eval_df = split_fraction(logged_df, LOG_EVAL_FRAC, seed)
     features = feature_columns(pool)
-    x_l = logged_df.select(features).to_numpy()
+    x_fit = fit_df.select(features).to_numpy()
+    t_fit, y_fit = fit_df["t"].to_numpy(), fit_df["y"].to_numpy()
+    x_l = eval_df.select(features).to_numpy()
     x_h = hold.select(features).to_numpy()
-    logged = {c: logged_df[c].to_numpy() for c in ("t", "y", "e", "row_id")}
-    lap(f"simulate logging ({len(logged_df)} rows)")
+    logged = {c: eval_df[c].to_numpy() for c in ("t", "y", "e", "row_id")}
+    lap(f"simulate logging ({len(logged_df)} rows: fit {fit_df.height}, OPE {eval_df.height})")
     logged["mu0"], logged["mu1"] = crossfit_outcomes(
         x_l, logged["t"], logged["y"], cfg.crossfit_folds, seed
     )
@@ -170,7 +178,7 @@ def _run_gamma(
         prop_rows.append(
             ctx | {"bin_low": float(low), "bin_high": float(high), "count": int(count)}
         )
-    e = logged["e"]
+    e = logged_df["e"].to_numpy()
     overlap = {
         "n_logged": len(e),
         "e_min": float(e.min()),
@@ -184,18 +192,18 @@ def _run_gamma(
     scores: dict[str, tuple[str, np.ndarray, np.ndarray] | Exception] = {}
     for name in cfg.learners:
         try:
-            learner = make_learner(name, cfg, seed).fit(x_l, logged["t"], logged["y"])
+            learner = make_learner(name, cfg, seed).fit(x_fit, t_fit, y_fit)
             lap(f"fit {name}")
             scores[name] = ("learner", learner.predict(x_l), learner.predict(x_h))
             lap(f"predict {name} on logs + hold-out")
         except Exception as exc:  # a failing learner must not stop the others (AC-10)
             log(f"FAILED learner {name} at {ctx}: {exc!r}")
             scores[name] = exc
-    treated = logged["t"] == 1
-    converters = make_classifier(seed).fit(x_l[treated], logged["y"][treated])
+    treated = t_fit == 1
+    converters = make_classifier(seed).fit(x_fit[treated], y_fit[treated])
     scores["likely_converters"] = ("baseline", proba(converters, x_l), proba(converters, x_h))
     if semi:
-        tau_l = logged_df["tau"].to_numpy()
+        tau_l = eval_df["tau"].to_numpy()
         scores["oracle"] = ("baseline", tau_l, hold["tau"].to_numpy())
 
     lap("baselines")
