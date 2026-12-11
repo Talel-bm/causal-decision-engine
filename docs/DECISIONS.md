@@ -84,3 +84,10 @@
 - Context: the D-009 overnight run (configs/criteo_full.yaml) was stopped in cell 13 of 50 after ~4.5 h because the machine ran critically low on memory; nothing was saved (results are written at the end).
 - Decision: the headline Criteo run is configs/criteo_short.yaml: 200k pool, a stratified random 1M-row truth hold-out (new optional `split.holdout_size`), seeds 0-2, γ {0, 1, 4}, both modes. configs/criteo_full.yaml stays for anyone with a bigger machine. Hillstrom keeps its full grid.
 - Consequences: <you write>
+
+## D-012 Tie-breaking in rankings (AC-9, AC-10)
+- Date: 2026-12-10 · Status: accepted
+- Context: Criteo's file is sorted: its first ~35 % of rows are all treated and convert ~3× more often. Breaking score ties by `row_id` made tied blocks (DR-learner, X-learner, likely converters) pick treated, high-converting rows, so the policy depended on treatment, the true values were inflated and the Qini curves bent. Hillstrom's file order is random.
+- Options: seeded random tie order keyed on row_id; shuffle Criteo's row_id once at prepare time; split tie blocks fractionally.
+- Decision: seeded random tie order (splitmix64 hash of row_id and the run seed), in both top-k policies and Qini curves. The first criteo-short and hillstrom-full results were discarded and rerun.
+- Consequences: <you write>

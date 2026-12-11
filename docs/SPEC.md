@@ -161,10 +161,11 @@ writes a deterministic sample.
   - Verified by: unit.
 
 - **AC-9 Budget-constrained policy.** Given scores s(x) and budget fraction b ∈ [0,1], it treats the
-  ⌊b·n⌋ rows with the highest scores. Ties are broken by `row_id` so the result is deterministic.
+  ⌊b·n⌋ rows with the highest scores. Ties are broken in a seeded pseudo-random order keyed on `row_id`, so the result is deterministic for a seed and independent of file order (spec change 2026-12-10, D-012; was: by `row_id`).
   Baselines: rank by P̂(y=1 | x, t=1) ("likely converters"), treat a random b·n rows, and the oracle (rank by true τ, semi-synthetic only).
   - Example (draft): s = [0.3, 0.1, 0.2, 0.4], b = 0.5 → treat rows {0, 3}.
-  - Example (draft): s = [0.2, 0.2, 0.2, 0.1], row_id = [7, 3, 5, 1], b = 0.5 → treat row_ids {3, 5}.
+  - Example (draft): s = [0.2, 0.2, 0.2, 0.1], row_id = [7, 3, 5, 1], b = 0.5 → treat 2 of row_ids {7, 3, 5}, never 1; the same 2 for the same seed.
+  - Edge (draft): all scores tied on a file sorted by treatment → the treated row_ids are spread over the whole file, not the first ⌊b·n⌋.
   - Edge (draft): b = 0 → treat nobody; b = 1 → treat everyone; b = 0.33 with n = 4 → treat 1 row.
   - Edge (draft): b < 0 or b > 1 → config validation error.
   - Verified by: unit.

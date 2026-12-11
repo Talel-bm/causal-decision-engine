@@ -223,8 +223,8 @@ def _run_gamma(
                 pi_l = random_policy(logged["row_id"], budget, seed)
                 pi_h = random_policy(id_h, budget, seed)
             else:
-                pi_l = top_k_policy(entry[1], logged["row_id"], budget)
-                pi_h = top_k_policy(entry[2], id_h, budget)
+                pi_l = top_k_policy(entry[1], logged["row_id"], budget, seed=seed)
+                pi_h = top_k_policy(entry[2], id_h, budget, seed=seed)
             if semi:
                 v = exact_value(hold["mu0"].to_numpy(), hold["tau"].to_numpy(), pi_h)
                 truth = (v, v, v)
@@ -255,9 +255,9 @@ def _run_gamma(
                     }
                 )
         if entry is not None:
-            frac, q = qini_curve(entry[2], t_h, y_h, id_h)
+            frac, q = qini_curve(entry[2], t_h, y_h, id_h, seed=seed)
             idx = np.linspace(0, len(frac) - 1, QINI_POINTS).round().astype(int)
-            area = auuc(entry[2], t_h, y_h, id_h)
+            area = auuc(entry[2], t_h, y_h, id_h, seed=seed)
             for f, value in zip(frac[idx], q[idx], strict=True):
                 qini_rows.append(
                     ctx
