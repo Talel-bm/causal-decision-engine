@@ -189,8 +189,10 @@ writes a deterministic sample.
   - Edge (draft): an output dir that already exists → exit 2, nothing is written.
   - Verified by: integration (subprocess on fixture data).
 
-- **AC-12 Performance budget.** The full v1 experiment (Hillstrom + Criteo 1M sample, all γ, learners,
-  budgets, both modes, 5 seeds) finishes in ≤ 60 min on your laptop, with the reduced Criteo grid of D-011 (spec change 2026-12-10; the overnight full grid of D-009 was stopped by low memory). The smoke config finishes in ≤ 60 s in CI.
+- **AC-12 Performance budget.** The v1 headline experiment finishes in ≤ 60 min on your laptop:
+  Hillstrom's full grid (5 γ, 5 seeds) plus Criteo per D-011 (200k pool, 1M-row hold-out, γ ∈ {0, 1, 4}, 3 seeds),
+  all learners, budgets and both modes (spec change 2026-12-10/11; the overnight full grid of D-009 was stopped by low memory).
+  Measured 2026-12-11: 46.7 min. The smoke config finishes in ≤ 60 s in CI.
   - Example (draft): `cde run configs/smoke.yaml` in CI → wall time < 60 s.
   - Edge (draft): if the full run exceeds 60 min → recorded as a finding with a timing breakdown per stage, and seeds or sample size are reduced via D-7.
   - Verified by: manual (timed run, number in PROGRESS.md) + CI timing on smoke.

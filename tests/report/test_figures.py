@@ -53,3 +53,28 @@ def test_report_on_a_folder_without_results_exits_2(
 ) -> None:
     assert main(["report", str(tmp_path)]) == 2
     assert "metrics.parquet" in capsys.readouterr().err
+
+
+def test_many_panels_wrap_into_rows_of_three(tmp_path: Path) -> None:
+    import matplotlib.image as mpimg
+    import polars as pl
+
+    from cde.report.figures import propensity_histograms
+
+    gammas = [0.0, 0.5, 1.0, 2.0, 4.0]
+    rows = [
+        {
+            "mode": "real",
+            "seed": 0,
+            "gamma": g,
+            "bin_low": b / 20,
+            "bin_high": (b + 1) / 20,
+            "count": 1,
+        }
+        for g in gammas
+        for b in range(20)
+    ]
+    path = propensity_histograms(pl.DataFrame(rows), tmp_path / "p.png")
+    height, width = mpimg.imread(path).shape[:2]
+    assert width < 3.5 * 5.2 * 150  # at most 3 panels side by side (5.2 in per panel, 150 dpi)
+    assert height > 2 * 4 * 150 * 0.9  # the 5 panels need 2 rows

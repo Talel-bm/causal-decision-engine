@@ -83,11 +83,19 @@ def _place_end_labels(ax: Axes, items: list[tuple[float, float, str]]) -> None:
         ax.text(x, y_text, text, transform=offset, color=TEXT, va="center", fontsize=9)
 
 
+MAX_COLS = 3  # wider figures shrink to unreadable text in a README
+
+
 def _panels(n: int, title: str) -> tuple[Figure, list[Axes]]:
-    fig, axes = plt.subplots(1, n, figsize=(5.2 * n, 4), sharey=True, squeeze=False)
+    cols = min(n, MAX_COLS)
+    rows = -(-n // cols)
+    fig, grid = plt.subplots(rows, cols, figsize=(5.2 * cols, 4 * rows), sharey=True, squeeze=False)
     fig.patch.set_facecolor(SURFACE)
     fig.suptitle(title, color=TEXT, fontsize=13, x=0.01, ha="left")
-    return fig, list(axes[0])
+    axes = list(grid.flat)
+    for unused in axes[n:]:
+        fig.delaxes(unused)
+    return fig, axes[:n]
 
 
 def _save(fig: Figure, axes: list[Axes], path: Path) -> Path:
@@ -96,8 +104,10 @@ def _save(fig: Figure, axes: list[Axes], path: Path) -> Path:
         for handle, label in zip(*ax.get_legend_handles_labels(), strict=True):
             seen.setdefault(label, handle)
     labels, handles = list(seen), list(seen.values())
-    for ax in axes[1:]:
-        ax.set_ylabel("")
+    for ax in axes:
+        spec = ax.get_subplotspec()
+        if spec is not None and spec.colspan.start > 0:  # y label only on each row's first panel
+            ax.set_ylabel("")
     for ax in axes:
         queued = _PENDING_LABELS.pop(id(ax), None)
         if queued:
