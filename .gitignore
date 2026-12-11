@@ -18,3 +18,4 @@ __pycache__/
 /results/*
 !/results/hillstrom-full/
 !/results/criteo-full/
+!/results/criteo-short/

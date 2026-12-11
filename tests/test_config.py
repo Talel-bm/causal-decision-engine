@@ -76,6 +76,16 @@ def test_split_needs_exactly_one_of_frac_or_pool() -> None:
         parse_config(raw)
 
 
+def test_holdout_size_is_optional_and_positive() -> None:
+    raw = smoke()
+    assert parse_config(raw).split.holdout_size is None
+    raw["split"]["holdout_size"] = 500
+    assert parse_config(raw).split.holdout_size == 500
+    raw["split"]["holdout_size"] = 0
+    with pytest.raises(ConfigError, match=r"split\.holdout_size"):
+        parse_config(raw)
+
+
 @pytest.mark.parametrize("budget", [-0.1, 1.5])
 def test_budget_bounds(budget: float) -> None:
     raw = smoke()

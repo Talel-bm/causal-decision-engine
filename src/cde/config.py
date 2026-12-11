@@ -34,6 +34,7 @@ class DatasetConfig:
 class SplitConfig:
     holdout_frac: float | None = None
     pool_size: int | None = None
+    holdout_size: int | None = None  # stratified random cap on the hold-out (truth set)
 
 
 @dataclass(frozen=True)
@@ -154,7 +155,7 @@ def _dataset(raw: object) -> DatasetConfig:
 
 
 def _split(raw: object) -> SplitConfig:
-    s = _Section(raw, "split", ("holdout_frac", "pool_size"))
+    s = _Section(raw, "split", ("holdout_frac", "pool_size", "holdout_size"))
     frac = s.number("holdout_frac", None)
     pool = s.get("pool_size", int, None)
     _check(
@@ -162,7 +163,9 @@ def _split(raw: object) -> SplitConfig:
     )
     _check(frac is None or 0.0 < frac < 1.0, f"'split.holdout_frac' must be in (0, 1), got {frac}")
     _check(pool is None or pool > 0, f"'split.pool_size' must be > 0, got {pool}")
-    return SplitConfig(frac, pool)
+    cap = s.get("holdout_size", int, None)
+    _check(cap is None or cap > 0, f"'split.holdout_size' must be > 0, got {cap}")
+    return SplitConfig(frac, pool, cap)
 
 
 def _simulator(raw: object) -> SimulatorConfig:

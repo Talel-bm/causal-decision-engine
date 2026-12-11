@@ -108,6 +108,9 @@ def run_experiment(cfg: ExperimentConfig, data_root: Path, log: Log = print) -> 
             else:
                 assert cfg.split.holdout_frac is not None
                 pool, hold = split_fraction(data, cfg.split.holdout_frac, seed)
+            cap = cfg.split.holdout_size
+            if cap is not None and cap < hold.height:  # stratified subsample of the truth set
+                hold, _ = split_pool(hold, cap, seed)
             for gamma in cfg.simulator.gammas:
                 ctx = {"dataset": cfg.dataset.name, "mode": mode, "gamma": gamma, "seed": seed}
                 sizes = f"pool {pool.height}, hold-out {hold.height}"

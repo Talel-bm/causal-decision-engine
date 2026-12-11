@@ -87,6 +87,18 @@ def test_qini_curves_per_scored_policy(real_run: runner.RunResult) -> None:
     assert q["frac"].max() == 1.0
 
 
+def test_holdout_size_caps_the_truth_set() -> None:
+    base = tiny()
+    lines: list[str] = []
+    cfg = replace(base, split=replace(base.split, holdout_size=300))
+    result = run_experiment(cfg, Path("unused"), log=lines.append)
+    assert any("hold-out 300" in line for line in lines)
+    uncapped: list[str] = []
+    run_experiment(base, Path("unused"), log=uncapped.append)
+    assert not any("hold-out 300" in line for line in uncapped)
+    assert result.metrics.height > 0
+
+
 def test_semisynthetic_mode_has_exact_truth_and_oracle() -> None:
     result = run_experiment(tiny(modes=("semisynthetic",)), Path("unused"), log=quiet)
     m = result.metrics

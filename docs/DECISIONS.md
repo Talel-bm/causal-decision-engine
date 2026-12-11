@@ -78,3 +78,9 @@
 - Options: commit results/<run_id>/ to the repo; or attach a zip to a GitHub release.
 - Decision: commit the headline runs (results/hillstrom-full/, results/criteo-full/: config, metrics, qini, propensity, run.log, figures) to the repo. Other runs stay ignored.
 - Consequences: <you write>
+
+## D-011 Shorter Criteo headline run (supersedes D-009 for the headline run)
+- Date: 2026-12-10 · Status: accepted
+- Context: the D-009 overnight run (configs/criteo_full.yaml) was stopped in cell 13 of 50 after ~4.5 h because the machine ran critically low on memory; nothing was saved (results are written at the end).
+- Decision: the headline Criteo run is configs/criteo_short.yaml: 200k pool, a stratified random 1M-row truth hold-out (new optional `split.holdout_size`), seeds 0-2, γ {0, 1, 4}, both modes. configs/criteo_full.yaml stays for anyone with a bigger machine. Hillstrom keeps its full grid.
+- Consequences: <you write>
